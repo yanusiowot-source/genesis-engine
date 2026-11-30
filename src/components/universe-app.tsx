@@ -2579,12 +2579,13 @@ export function UniverseApp() {
                   <span className="min-w-0 truncate font-display text-lg leading-tight tracking-[-0.03em] text-fg sm:text-xl">
                     {skyLabel}
                   </span>
-                  {ours && compact ? (
+                  {ours && compact && skyLabel !== copy.ours ? (
                     <span className="shrink-0 rounded-full px-2 py-0.5 font-mono text-[0.625rem] tracking-[0.14em] text-fg-subtle uppercase shadow-[var(--shadow-border)]">
                       {copy.oursBadge}
                     </span>
                   ) : null}
                 </span>
+                {workNext !== "witness" ? (
                 <span className="mt-0.5 block truncate font-mono text-[0.6875rem] leading-snug text-fg-subtle normal-case" data-hud-mandate-label>
                   {workNext === "atlas"
                     ? `${copy.mandate.chapters.atlas.hint} ${mandate.fates.length}/${ATLAS_N}`
@@ -2592,6 +2593,7 @@ export function UniverseApp() {
                       ? copy.mandate.chapters[workNext].hint
                       : copy.mandate.done}
                 </span>
+                ) : null}
               </span>
             </button>
             <div className="flex shrink-0 items-center">
