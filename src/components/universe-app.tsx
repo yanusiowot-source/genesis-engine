@@ -2676,7 +2676,13 @@ export function UniverseApp() {
                   setLesson(3);
                 }}
               >
-                {lesson >= 3 ? copy.readingClose : copy.reading}
+                {lesson >= 3
+                  ? copy.readingClose
+                  : locale === "ru"
+                    ? ["До конца", "Порвать", "Итог"][lesson]
+                    : locale === "be"
+                      ? ["Да канца", "Разарваць", "Вынік"][lesson]
+                      : ["To the end", "Tear it", "What remains"][lesson]}
               </button>
             </div>
           </div>
@@ -2776,15 +2782,9 @@ export function UniverseApp() {
               </div>
             ) : null}
           <div className="arrive arrive-6 glass shrink-0 rounded-[var(--radius-lg)] px-3 py-2" data-hud-band="fate">
-          {mode === "three" ? (
-            <p className="text-pretty text-sm leading-relaxed" data-mode-line>{copy.obs.modeHint.three}</p>
-          ) : (
-            <>
           <p className="lesson-line text-pretty text-sm leading-relaxed" data-lesson-step="1">{copy.lessons[0]}</p>
           <p className="lesson-line text-pretty text-sm leading-relaxed" data-lesson-step="2">{copy.lessons[1]}</p>
           <p className="lesson-line text-pretty text-sm leading-relaxed" data-lesson-step="3">{leadWindow[1] >= 0.08 ? copy.lessonWindow[leadWindow[0]] : copy.lessons[2]}</p>
-            </>
-          )}
           {encounter ? (
             <p
               role="status"
@@ -2795,11 +2795,13 @@ export function UniverseApp() {
             >
               {copy.plot.blink}
             </p>
+          ) : mode === "planetarium" || mode === "collision" || mode === "three" ? (
+            <p className="text-pretty text-sm leading-relaxed" data-mode-line>{copy.obs.modeHint[mode]}</p>
           ) : mode === "lensing" ? (
             <SkyLine
               key="halo"
               dispatch="halo"
-              lead={copy.obs.haloNiche[halo.niche]}
+              lead={copy.obs.modeHint.lensing}
               facts={[
                 `${Math.round(halo.outerKms)} ${copy.obs.rotationV}`,
                 `${copy.obs.haloTheta} ${halo.thetaE.toFixed(2)}`,
@@ -2853,7 +2855,7 @@ export function UniverseApp() {
               lead={copy.plot[dispatchId]}
               aside={dispatchId !== "home" && plotNeedsFate(dispatchId) ? copy.fateCopy[ev.fate] : undefined}
               facts={
-                liveEpoch === "stellar"
+                liveEpoch === "stellar" && dispatchId !== "home"
                   ? [
                       copy.obs.imfNiche[imf.niche],
                       `${copy.obs.imfMean} ${imf.mean.toFixed(2)}`,
