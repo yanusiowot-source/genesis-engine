@@ -2695,6 +2695,7 @@ export function UniverseApp() {
             </div>
           </div>
           </div>
+          <div className="hud-scroll">
           <div className="hud-mid">
           <ProofButton copy={copy} mode={mode} epoch={liveEpoch} fragmenting={disk.niche === "fragmenting"} ringHalo={halo.model === "isothermal"} star={gateLook?.stage ?? null} look={gateLook} onStep={(dir) => gateStep.current?.(dir)} variant="row" />
           {hydrated && scriptureOn && tab === "sky" && passage ? (
@@ -2876,6 +2877,7 @@ export function UniverseApp() {
           {shared ? (
             <p className="mt-1.5 font-mono text-xs text-life">{copy.shared}</p>
           ) : null}
+          </div>
           </div>
           </div>
           <div className="hud-chips" data-hud-band="corridors" aria-live="polite" aria-label={copy.foldCorridors}>

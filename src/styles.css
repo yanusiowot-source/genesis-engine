@@ -446,6 +446,42 @@ html[data-show="1"] [data-reading] {
   background: var(--color-bg);
 }
 
+@media (min-width: 40.01rem) {
+  .sky-stage > header,
+  .sky-stage > .row-start-2 {
+    min-height: auto;
+  }
+
+  .sky-stage > .hud-stack {
+    grid-template-rows: auto auto minmax(2.6rem, 1fr) auto auto;
+    min-height: 0;
+    max-height: min(42vh, 23rem);
+    overflow: hidden;
+  }
+
+  .hud-scroll {
+    min-height: 0;
+    overflow: auto;
+  }
+
+  [data-hud-band="corridors"] {
+    flex-wrap: nowrap;
+    min-height: 0;
+    overflow-x: auto;
+  }
+
+  [data-hud-band="corridors"] > span {
+    flex-basis: auto;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 40rem) {
+  .hud-scroll {
+    display: contents;
+  }
+}
+
 .sky-stage[data-quiet="1"] > .hud-stack {
   max-height: min(32vh, 14rem);
   background: var(--color-bg);
