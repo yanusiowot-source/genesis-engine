@@ -38,6 +38,16 @@ import {
 } from "@/lib/universe/observatory";
 import type { CosmicEpoch, Evaluation, SkyMode, UniverseParams } from "@/lib/universe/types";
 import { isBeltParams, isHighwayParams, isOurParams } from "@/lib/universe/physics";
+import {
+  uranusCaption,
+  uranusSeason,
+  uranusYearFromT,
+  uranusYearT,
+  URANUS_EQUINOX_YEAR,
+  URANUS_NORTH_SOLSTICE,
+  URANUS_SOUTH_SOLSTICE,
+  URANUS_VOYAGER_YEAR,
+} from "@/lib/universe/uranus";
 import { mulberry32 } from "@/lib/universe/rng";
 import { QUIET_EGGS, type EggFlags } from "@/lib/universe/eggs";
 import type { EncounterKind, SkyEncounter } from "@/lib/universe/encounters";
@@ -448,7 +458,7 @@ export function GalaxyCanvas({
     let lastT = 0;
     let spin = 0;
     let turn = 0;
-    let dragKind: "look" | "turn" | "" = "";
+    let dragKind: "look" | "turn" | "year" | "" = "";
     let keys = 0;
     let armedKey = collisionKeyRef.current;
     let collisionT = modeRef.current === "collision" ? 1 : 0;
@@ -467,7 +477,15 @@ export function GalaxyCanvas({
     let dragTravel = 0;
     const tauHit = { x: 0, y: 0, r: 0, live: false };
     const solarHits: { id: string; x: number; y: number; r: number }[] = [];
+    const yearHit = { x: 0, y: 0, w: 0, h: 0, live: false };
+    const backHit = { x: 0, y: 0, r: 0, live: false };
     let solarPick = "ur";
+    let solarView: "family" | "year" = "family";
+    let uranusYear = URANUS_VOYAGER_YEAR;
+    const setUranusYearFromX = (px: number) => {
+      const span = yearHit.w > 1 ? yearHit.w : 1;
+      uranusYear = uranusYearFromT((px - yearHit.x) / span);
+    };
     const encHit = { x: 0, y: 0, r: 0, live: false, kind: "wow" as EncounterKind };
     let trauma = 0;
     let hitstop = 0;
@@ -580,6 +598,23 @@ export function GalaxyCanvas({
       lastX = event.clientX;
       lastY = event.clientY;
       dragTravel = 0;
+      const rect = canvas.getBoundingClientRect();
+      const px = event.clientX - rect.left;
+      const py = event.clientY - rect.top;
+      if (
+        modeRef.current === "planetarium" &&
+        yearHit.live &&
+        px >= yearHit.x &&
+        px <= yearHit.x + yearHit.w &&
+        py >= yearHit.y &&
+        py <= yearHit.y + yearHit.h
+      ) {
+        dragging = true;
+        dragKind = "year";
+        setUranusYearFromX(px);
+        canvas.setPointerCapture(event.pointerId);
+        return;
+      }
       if (modeRef.current === "planetarium") {
         dragging = true;
         dragKind = "look";
@@ -595,6 +630,13 @@ export function GalaxyCanvas({
       const dx = event.clientX - lastX;
       const dy = event.clientY - lastY;
       dragTravel += Math.hypot(dx, dy);
+      if (dragKind === "year") {
+        const rect = canvas.getBoundingClientRect();
+        setUranusYearFromX(event.clientX - rect.left);
+        lastX = event.clientX;
+        lastY = event.clientY;
+        return;
+      }
       if (dragKind === "turn") {
         turn -= dx * 0.006;
       } else {
@@ -610,6 +652,7 @@ export function GalaxyCanvas({
       const tap =
         dragTravel < 12 &&
         Math.hypot((event.clientX ?? downX) - downX, (event.clientY ?? downY) - downY) < 16;
+      const kind = dragKind;
       dragging = false;
       dragKind = "";
       try {
@@ -617,6 +660,7 @@ export function GalaxyCanvas({
       } catch {
         /* capture may already be gone */
       }
+      if (kind === "year") return;
       if (!tap) return;
       const rect = canvas.getBoundingClientRect();
       const px = (event.clientX ?? downX) - rect.left;
@@ -628,9 +672,19 @@ export function GalaxyCanvas({
         return;
       }
       if (modeRef.current === "planetarium") {
+        if (backHit.live && Math.hypot(px - backHit.x, py - backHit.y) <= backHit.r) {
+          solarView = "family";
+          return;
+        }
         const hit = solarHits.find((body) => Math.hypot(px - body.x, py - body.y) <= body.r);
         if (hit) {
-          solarPick = solarPick === hit.id ? "" : hit.id;
+          if (hit.id === "ur" && solarPick === "ur") {
+            solarView = "year";
+            uranusYear = URANUS_VOYAGER_YEAR;
+            return;
+          }
+          solarPick = hit.id;
+          solarView = "family";
           return;
         }
       }
@@ -1218,9 +1272,108 @@ export function GalaxyCanvas({
       }
 
       if (isOurParams(paramsRef.current)) drawSolarFamily(time);
+      else {
+        solarHits.length = 0;
+        yearHit.live = false;
+        backHit.live = false;
+      }
+    };
+
+    const drawUranusYear = () => {
+      solarHits.length = 0;
+      const season = uranusSeason(uranusYear);
+      const lang = document.documentElement.lang || "en";
+      const be = lang.startsWith("be");
+      const ru = be || lang.startsWith("ru");
+      const ringR = Math.max(22, Math.min(52, Math.min(w * 0.16, h * 0.28)));
+      const bodyR = ringR * 0.46;
+      const cx = w / 2;
+      const cy = Math.max(ringR + 8, Math.min(h * 0.4, h - ringR - 64));
+      const open = Math.max(0.04, Math.abs(season.opening));
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.strokeStyle = "rgba(186, 210, 214, 0.35)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, ringR * open, ringR, 0, Math.PI, 0, true);
+      ctx.stroke();
+      const glow = ctx.createRadialGradient(0, 0, bodyR * 0.2, 0, 0, bodyR);
+      glow.addColorStop(0, "rgb(196, 244, 236)");
+      glow.addColorStop(1, "rgb(78, 168, 166)");
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(0, 0, bodyR, 0, Math.PI * 2);
+      ctx.fill();
+      const axis = bodyR * Math.cos(season.subsolarDeg * (Math.PI / 180));
+      ctx.strokeStyle = "rgba(236, 248, 246, 0.75)";
+      ctx.lineWidth = 1.25;
+      ctx.beginPath();
+      ctx.moveTo(-axis, 0);
+      ctx.lineTo(axis, 0);
+      ctx.stroke();
+      ctx.strokeStyle = "rgba(232, 252, 248, 0.95)";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, ringR * open, ringR, 0, 0, Math.PI);
+      ctx.stroke();
+      ctx.restore();
+
+      const captionY = cy + ringR + 6;
+      const trackY = Math.min(h - 26, captionY + 20);
+      const x0 = 36;
+      const x1 = w - 36;
+      yearHit.x = x0;
+      yearHit.y = trackY - 16;
+      yearHit.w = Math.max(1, x1 - x0);
+      yearHit.h = 36;
+      yearHit.live = true;
+      ctx.strokeStyle = "rgba(186, 206, 214, 0.45)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x0, trackY);
+      ctx.lineTo(x1, trackY);
+      ctx.stroke();
+      const marks = [URANUS_SOUTH_SOLSTICE, URANUS_EQUINOX_YEAR, URANUS_NORTH_SOLSTICE];
+      ctx.font = "600 10px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+      ctx.fillStyle = "rgba(214, 226, 232, 0.8)";
+      for (const mark of marks) {
+        const x = x0 + uranusYearT(mark) * (x1 - x0);
+        ctx.beginPath();
+        ctx.moveTo(x, trackY - 4);
+        ctx.lineTo(x, trackY + 4);
+        ctx.stroke();
+        ctx.fillText(String(Math.round(mark)), x, trackY + 6);
+      }
+      const knob = x0 + uranusYearT(uranusYear) * (x1 - x0);
+      ctx.fillStyle = "rgb(186, 236, 228)";
+      ctx.beginPath();
+      ctx.arc(knob, trackY, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+      if (h > 170) {
+        ctx.fillStyle = "rgba(230, 240, 244, 0.94)";
+        ctx.font = "12px ui-sans-serif, system-ui, sans-serif";
+        ctx.fillText(uranusCaption(season, lang), w / 2, captionY);
+      }
+      backHit.x = 28;
+      backHit.y = 16;
+      backHit.r = 22;
+      backHit.live = true;
+      ctx.fillStyle = "rgba(214, 226, 232, 0.88)";
+      ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(ru ? (be ? "Сям'я" : "Семья") : "Family", 12, 16);
     };
 
     const drawSolarFamily = (time: number) => {
+      if (solarView === "year") {
+        drawUranusYear();
+        return;
+      }
+      yearHit.live = false;
+      backHit.live = false;
       const lang = document.documentElement.lang || "en";
       const be = lang.startsWith("be");
       const ru = be || lang.startsWith("ru");
