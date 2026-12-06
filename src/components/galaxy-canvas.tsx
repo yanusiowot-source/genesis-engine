@@ -466,6 +466,8 @@ export function GalaxyCanvas({
     let downY = 0;
     let dragTravel = 0;
     const tauHit = { x: 0, y: 0, r: 0, live: false };
+    const solarHits: { id: string; x: number; y: number; r: number }[] = [];
+    let solarPick = "ur";
     const encHit = { x: 0, y: 0, r: 0, live: false, kind: "wow" as EncounterKind };
     let trauma = 0;
     let hitstop = 0;
@@ -624,6 +626,13 @@ export function GalaxyCanvas({
         hitstop = 0.09;
         onEncounterRef.current?.(encHit.kind);
         return;
+      }
+      if (modeRef.current === "planetarium") {
+        const hit = solarHits.find((body) => Math.hypot(px - body.x, py - body.y) <= body.r);
+        if (hit) {
+          solarPick = solarPick === hit.id ? "" : hit.id;
+          return;
+        }
       }
       if (gateOnRef.current && (modeRef.current === "galaxy" || modeRef.current === "planetarium")) {
         gateRef.current = { x: px, y: py, zoom: gateRef.current?.zoom ?? 1 };
@@ -1207,6 +1216,96 @@ export function GalaxyCanvas({
           voyagerRef.current?.();
         }
       }
+
+      if (isOurParams(paramsRef.current)) drawSolarFamily(time);
+    };
+
+    const drawSolarFamily = (time: number) => {
+      const lang = document.documentElement.lang || "en";
+      const be = lang.startsWith("be");
+      const ru = be || lang.startsWith("ru");
+      const family = [
+        { id: "me", name: ru ? (be ? "Меркурый" : "Меркурий") : "Mercury", r: 3.1, rgb: [176, 170, 160], year: 0.24, fact: ru ? "Ближе всех. Воздуха нет." : "Closest. No air." },
+        { id: "ve", name: ru ? "Венера" : "Venus", r: 4.1, rgb: [232, 206, 164], year: 0.62, fact: ru ? "Самая горячая поверхность." : "The hottest surface." },
+        { id: "ea", name: ru ? (be ? "Зямля" : "Земля") : "Earth", r: 4.3, rgb: [92, 152, 214], year: 1, fact: ru ? "Вода и одна луна." : "Water, and one moon." },
+        { id: "ma", name: ru ? "Марс" : "Mars", r: 3.5, rgb: [196, 96, 64], year: 1.88, fact: ru ? "Ржавый. Воздух тонкий." : "Rust-red. Thin air." },
+        { id: "ju", name: ru ? "Юпитер" : "Jupiter", r: 7.6, rgb: [214, 176, 128], year: 11.9, fact: ru ? "Самый большой. Газ и красное пятно." : "The largest. Gas, and a red spot." },
+        { id: "sa", name: ru ? "Сатурн" : "Saturn", r: 6.6, rgb: [226, 204, 156], year: 29.5, fact: ru ? "Кольца изо льда." : "Rings of ice." },
+        { id: "ur", name: ru ? "Уран" : "Uranus", r: 6.2, rgb: [118, 214, 206], year: 84, fact: ru ? "Лежит на боку. Вояджер-2 пролетел в 1986." : "Lies on its side. Voyager 2 flew past in 1986." },
+        { id: "ne", name: ru ? "Нептун" : "Neptune", r: 6, rgb: [72, 112, 206], year: 165, fact: ru ? "Ветер быстрее. Тритон идёт против хода." : "Faster wind. Triton orbits backwards." },
+      ] as const;
+      const y = Math.max(34, Math.min(h * 0.42, h - 46));
+      const gap = Math.max(28, (w - 28) / (family.length + 1));
+      const x0 = (w - gap * family.length) / 2 + gap * 0.15;
+      solarHits.length = 0;
+      ctx.save();
+      ctx.strokeStyle = "rgba(186, 198, 214, 0.28)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x0 - 8, y);
+      ctx.lineTo(x0 + gap * (family.length - 1) + 10, y);
+      ctx.stroke();
+      ctx.fillStyle = "rgb(255, 214, 120)";
+      ctx.beginPath();
+      ctx.arc(x0 - gap * 0.72, y, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.font = "600 10px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+      const label = w >= 560;
+      for (let i = 0; i < family.length; i++) {
+        const body = family[i];
+        const bob = reducedRef.current ? 0 : Math.sin(time / body.year) * 2.2;
+        const x = x0 + gap * i;
+        const py = y + bob;
+        const picked = solarPick === body.id;
+        if (body.id === "ur") {
+          ctx.fillStyle = "rgba(118, 214, 206, 0.28)";
+          ctx.beginPath();
+          ctx.arc(x, py, body.r + 5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.fillStyle = `rgb(${body.rgb[0]},${body.rgb[1]},${body.rgb[2]})`;
+        ctx.beginPath();
+        ctx.arc(x, py, body.r, 0, Math.PI * 2);
+        ctx.fill();
+        if (body.id === "ju") {
+          ctx.fillStyle = "rgba(176, 64, 48, 0.9)";
+          ctx.beginPath();
+          ctx.arc(x + 2.2, py + 1.4, 1.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        if (body.id === "ea") {
+          ctx.fillStyle = "rgb(236, 242, 248)";
+          ctx.beginPath();
+          ctx.arc(x + body.r + 3.2, py - 1.5, 1.15, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        if (body.id === "sa" || body.id === "ur") {
+          ctx.save();
+          ctx.translate(x, py);
+          ctx.rotate(body.id === "ur" ? 1.71 : 0.46);
+          ctx.strokeStyle = body.id === "ur" ? "rgba(210, 244, 238, 0.9)" : "rgba(236, 214, 170, 0.85)";
+          ctx.lineWidth = body.id === "ur" ? 1.15 : 1.35;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, body.r * 2.15, body.r * 0.42, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+        if (label || picked) {
+          ctx.fillStyle = picked ? "rgb(236, 244, 248)" : "rgba(214, 224, 232, 0.78)";
+          ctx.fillText(body.name, x, py + body.r + 4);
+        }
+        solarHits.push({ id: body.id, x, y: py, r: Math.max(16, body.r + 8) });
+      }
+      const pickedBody = family.find((body) => body.id === solarPick);
+      if (pickedBody && h > 160) {
+        ctx.fillStyle = "rgba(226, 236, 244, 0.94)";
+        ctx.font = "12px ui-sans-serif, system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(pickedBody.fact, w / 2, Math.min(h - 14, y + 28));
+      }
+      ctx.restore();
     };
 
     const paintEpoch = (

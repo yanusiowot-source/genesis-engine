@@ -2804,6 +2804,8 @@ export function UniverseApp() {
             >
               {copy.plot.blink}
             </p>
+          ) : mode === "planetarium" && ours ? (
+            <p className="text-pretty text-sm leading-relaxed" data-mode-line data-solar-line>{copy.obs.solarLine}</p>
           ) : mode === "planetarium" || mode === "collision" || mode === "three" ? (
             <p className="text-pretty text-sm leading-relaxed" data-mode-line>{copy.obs.modeHint[mode]}</p>
           ) : mode === "lensing" ? (
