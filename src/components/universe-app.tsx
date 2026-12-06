@@ -2335,7 +2335,7 @@ export function UniverseApp() {
           onGateLook={setGateLook}
           gateStep={gateStep}
         />
-        {mode === "three" ? <ThreeForest className="pointer-events-none absolute inset-0 z-[1] h-full w-full" /> : null}
+        {mode === "three" ? <ThreeForest className="absolute inset-0 z-[1] h-full w-full touch-none" /> : null}
         {birthFlash ? (
           <div
             key={impactKey}

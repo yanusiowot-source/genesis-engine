@@ -1141,9 +1141,11 @@ html[data-boot="done"] .arrive-7 { animation-delay: 300ms; }
   }
 
   .gate-dock {
-    top: 11rem;
+    top: 0.5rem;
+    left: 0.5rem;
     bottom: auto;
     width: auto;
+    z-index: 6;
   }
 
   [data-kicker] {
@@ -1188,9 +1190,9 @@ html[data-boot="done"] .arrive-7 { animation-delay: 300ms; }
   }
 
   [data-hud-band="corridors"] .hud-chip {
-    flex: 0 1 auto;
-    min-width: 0;
-    padding-inline: 0.45rem;
+    flex: 0 0 auto;
+    min-width: max-content;
+    padding-inline: 0.55rem;
     white-space: nowrap;
     scroll-snap-align: start;
   }

@@ -2409,22 +2409,23 @@ export function GalaxyCanvas({
         const R = Math.max(64, Math.min(w, h) * 0.26);
         const zoom = Math.min(8, Math.max(1, gateNow.zoom));
         if (zoom > 1.05) {
-          if (loupe.width !== canvas.width || loupe.height !== canvas.height) {
-            loupe.width = canvas.width;
-            loupe.height = canvas.height;
+          const src = (R / zoom) * dpr;
+          const side = Math.max(2, Math.ceil(src * 2));
+          if (loupe.width !== side || loupe.height !== side) {
+            loupe.width = side;
+            loupe.height = side;
           }
           const lg = loupe.getContext("2d");
           if (lg) {
             lg.setTransform(1, 0, 0, 1, 0, 0);
-            lg.drawImage(canvas, 0, 0);
-            const src = (R / zoom) * dpr;
             const sx = gateNow.x * dpr - src;
             const sy = gateNow.y * dpr - src;
+            lg.drawImage(canvas, sx, sy, src * 2, src * 2, 0, 0, side, side);
             ctx.save();
             ctx.beginPath();
             ctx.arc(gateNow.x, gateNow.y, R, 0, Math.PI * 2);
             ctx.clip();
-            ctx.drawImage(loupe, sx, sy, src * 2, src * 2, gateNow.x - R, gateNow.y - R, R * 2, R * 2);
+            ctx.drawImage(loupe, gateNow.x - R, gateNow.y - R, R * 2, R * 2);
             ctx.restore();
           }
         }
@@ -2628,7 +2629,8 @@ export function GalaxyCanvas({
         zIndex: 0,
       }}
     />
-      <div className="gate-dock pointer-events-none absolute top-[8.35rem] left-3 z-[4] flex max-w-[calc(100%-1.5rem)] flex-col items-start gap-1 sm:top-[9.35rem] sm:left-8">
+      {(mode === "galaxy" || mode === "planetarium") ? (
+      <div className="gate-dock pointer-events-none absolute top-2 left-2 z-[6] flex max-w-[calc(100%-1rem)] flex-col items-start gap-1 sm:top-3 sm:left-3">
         <div className="pointer-events-auto flex max-w-full flex-wrap items-center gap-1">
           <button
             type="button"
@@ -2751,6 +2753,7 @@ export function GalaxyCanvas({
           </p>
         ) : null}
       </div>
+      ) : null}
       {gateOn && gateRing ? (
         <div
           className="gate-ring pointer-events-none absolute z-[5] rounded-full"
