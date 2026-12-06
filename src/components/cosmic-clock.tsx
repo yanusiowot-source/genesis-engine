@@ -163,7 +163,7 @@ export function CosmicClock({
           </button>
         </div>
       </div>
-      <div className="relative -mt-1">
+      <div className="relative -mt-1 pb-5">
             <Slider
               min={0}
               max={1}
@@ -177,7 +177,7 @@ export function CosmicClock({
               }}
               aria-label={copy.obs.clock}
             />
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-11">
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-16">
               {EPOCH_MARKS.map((m) => {
                 const active = epoch === m.id;
                 const left =
@@ -198,7 +198,7 @@ export function CosmicClock({
                       lastJump.current = m.id;
                       onChange(epochTickT(m.id));
                     }}
-                    className="pointer-events-auto absolute top-1/2 size-6 min-h-[24px] min-w-[24px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+                    className="epoch-tick pointer-events-auto absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full"
                     style={{ left }}
                   >
                     <span
@@ -219,7 +219,7 @@ export function CosmicClock({
                   haptic(8);
                   onChange(now);
                 }}
-                className="pointer-events-auto absolute top-1/2 z-[1] size-6 min-h-[24px] min-w-[24px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+                className="epoch-now pointer-events-auto absolute top-[calc(50%+1.15rem)] z-[1] -translate-x-1/2 -translate-y-1/2 rounded-full"
                 style={{ left: `${now * 100}%` }}
               >
                 <span
