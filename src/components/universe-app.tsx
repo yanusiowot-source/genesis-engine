@@ -399,6 +399,7 @@ export function UniverseApp() {
   );
   const [archive, setArchive] = useState<UniverseRecord[]>([]);
   const [locale, setLocale] = useState<Locale>("en");
+  const [localeReady, setLocaleReady] = useState(false);
   const [packTick, setPackTick] = useState(0);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -795,8 +796,15 @@ export function UniverseApp() {
     const next = visit ?? detectLocale();
     if (visit) persistLocale(visit);
     setShowLink(visit === "ru");
-    if (next === "en") setLocale(next);
-    else void hydrateLocale(next).then(() => setLocale(next));
+    if (next === "en") {
+      setLocale(next);
+      setLocaleReady(true);
+    } else {
+      void hydrateLocale(next).then(() => {
+        setLocale(next);
+        setLocaleReady(true);
+      });
+    }
     setHapticsOn(loadHapticPref());
     setSoundOn(loadSoundPref());
     setMusicSource(loadMusicSource());
@@ -943,7 +951,7 @@ export function UniverseApp() {
   }, []);
 
   useEffect(() => {
-    if (!hydrated) return;
+    if (!hydrated || !localeReady) return;
     const started = (window as Window & { __bootAt?: number }).__bootAt ?? performance.now();
     const elapsed = performance.now() - started;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -953,7 +961,7 @@ export function UniverseApp() {
       document.getElementById("boot")?.setAttribute("aria-hidden", "true");
     }, wait);
     return () => window.clearTimeout(id);
-  }, [hydrated]);
+  }, [hydrated, localeReady]);
 
   useEffect(() => {
     if (hydrated) void saveArchive(archive);
@@ -3163,7 +3171,7 @@ export function UniverseApp() {
         />
       </div>
 
-      {onboard && !settingsOpen && !helpOpen && !installOpen && !keepOpen && !siliconOpen && !eternalOpen && !swarmOpen && !scriptureOpen ? (
+      {onboard && localeReady && !settingsOpen && !helpOpen && !installOpen && !keepOpen && !siliconOpen && !eternalOpen && !swarmOpen && !scriptureOpen ? (
         <Onboarding copy={copy} locale={locale} onLocale={toggleLocale} onDone={finishOnboard} />
       ) : null}
       <Suspense fallback={<SlowLoad locale={locale} />}>

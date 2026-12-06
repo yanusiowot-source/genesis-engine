@@ -1092,7 +1092,8 @@ html[data-boot="done"] .arrive-7 { animation-delay: 300ms; }
   }
 
   [data-hud-band="corridors"] > span {
-    display: none;
+    display: block;
+    flex-basis: 100%;
   }
 
   [data-hud-band="corridors"] .hud-chip {
