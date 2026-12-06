@@ -5,7 +5,9 @@ import {
   URANUS_NORTH_SOLSTICE,
   URANUS_SOUTH_SOLSTICE,
   URANUS_VOYAGER_YEAR,
+  URANUS_MOONS,
   uranusCaption,
+  uranusMoonOffset,
   uranusSeason,
   uranusYearFromT,
   uranusYearT,
@@ -50,5 +52,21 @@ describe("uranus season", () => {
     assert.match(uranusCaption(uranusSeason(URANUS_VOYAGER_YEAR), "ru"), /Южное лето/);
     assert.match(uranusCaption(uranusSeason(URANUS_NORTH_SOLSTICE), "be"), /Паўночнае лета/);
     assert.match(uranusCaption(uranusSeason(URANUS_EQUINOX_YEAR), "en"), /edge-on/);
+  });
+
+  it("keeps the five large moons in the ring plane, nearest first", () => {
+    assert.deepEqual(
+      URANUS_MOONS.map((moon) => moon.id),
+      ["miranda", "ariel", "umbriel", "titania", "oberon"],
+    );
+    for (let i = 1; i < URANUS_MOONS.length; i++) {
+      assert.ok(URANUS_MOONS[i].radii > URANUS_MOONS[i - 1].radii);
+      assert.ok(URANUS_MOONS[i].days > URANUS_MOONS[i - 1].days);
+    }
+    const edge = uranusMoonOffset(23.01, 13.463, 0, 1.2, 0.4);
+    assert.ok(Math.abs(edge.x) < 1e-9);
+    const face = uranusMoonOffset(5.08, 1.413, 1, 0, Math.PI / 2);
+    assert.ok(Math.abs(face.x) < 1e-9);
+    assert.ok(Math.abs(face.y - 5.08) < 1e-9);
   });
 });

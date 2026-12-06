@@ -39,14 +39,16 @@ import {
 import type { CosmicEpoch, Evaluation, SkyMode, UniverseParams } from "@/lib/universe/types";
 import { isBeltParams, isHighwayParams, isOurParams } from "@/lib/universe/physics";
 import {
-  uranusCaption,
-  uranusSeason,
-  uranusYearFromT,
-  uranusYearT,
   URANUS_EQUINOX_YEAR,
+  URANUS_MOONS,
   URANUS_NORTH_SOLSTICE,
   URANUS_SOUTH_SOLSTICE,
   URANUS_VOYAGER_YEAR,
+  uranusCaption,
+  uranusMoonOffset,
+  uranusSeason,
+  uranusYearFromT,
+  uranusYearT,
 } from "@/lib/universe/uranus";
 import { mulberry32 } from "@/lib/universe/rng";
 import { QUIET_EGGS, type EggFlags } from "@/lib/universe/eggs";
@@ -481,6 +483,7 @@ export function GalaxyCanvas({
     const backHit = { x: 0, y: 0, r: 0, live: false };
     let solarPick = "ur";
     let solarView: "family" | "year" = "family";
+    let moonPick = "";
     let uranusYear = URANUS_VOYAGER_YEAR;
     const setUranusYearFromX = (px: number) => {
       const span = yearHit.w > 1 ? yearHit.w : 1;
@@ -674,12 +677,18 @@ export function GalaxyCanvas({
       if (modeRef.current === "planetarium") {
         if (backHit.live && Math.hypot(px - backHit.x, py - backHit.y) <= backHit.r) {
           solarView = "family";
+          moonPick = "";
           return;
         }
         const hit = solarHits.find((body) => Math.hypot(px - body.x, py - body.y) <= body.r);
         if (hit) {
+          if (solarView === "year") {
+            moonPick = moonPick === hit.id ? "" : hit.id;
+            return;
+          }
           if (hit.id === "ur" && solarPick === "ur") {
             solarView = "year";
+            moonPick = "";
             uranusYear = URANUS_VOYAGER_YEAR;
             return;
           }
@@ -1279,17 +1288,21 @@ export function GalaxyCanvas({
       }
     };
 
-    const drawUranusYear = () => {
+    const drawUranusYear = (time: number) => {
       solarHits.length = 0;
       const season = uranusSeason(uranusYear);
       const lang = document.documentElement.lang || "en";
       const be = lang.startsWith("be");
       const ru = be || lang.startsWith("ru");
-      const ringR = Math.max(22, Math.min(52, Math.min(w * 0.16, h * 0.28)));
+      const tongue = be ? "be" : ru ? "ru" : "en";
+      const ringR = Math.max(16, Math.min(34, Math.min(w * 0.1, h * 0.16)));
       const bodyR = ringR * 0.46;
+      const room = Math.max(28, (h - 108) / 2);
+      const outer = Math.min(ringR * 2.15, room, w * 0.42);
       const cx = w / 2;
-      const cy = Math.max(ringR + 8, Math.min(h * 0.4, h - ringR - 64));
+      const cy = outer + 40;
       const open = Math.max(0.04, Math.abs(season.opening));
+      const span = URANUS_MOONS[URANUS_MOONS.length - 1].radii - URANUS_MOONS[0].radii;
       ctx.save();
       ctx.translate(cx, cy);
       ctx.strokeStyle = "rgba(186, 210, 214, 0.35)";
@@ -1316,10 +1329,24 @@ export function GalaxyCanvas({
       ctx.beginPath();
       ctx.ellipse(0, 0, ringR * open, ringR, 0, 0, Math.PI);
       ctx.stroke();
+      const moonT = reducedRef.current ? 0 : time * 0.55;
+      for (let i = 0; i < URANUS_MOONS.length; i++) {
+        const moon = URANUS_MOONS[i];
+        const reach = ringR * 1.28 + ((moon.radii - URANUS_MOONS[0].radii) / span) * (outer - ringR * 1.28);
+        const at = uranusMoonOffset(reach, moon.days, season.opening, moonT, i * 1.35);
+        const picked = moonPick === moon.id;
+        ctx.fillStyle = picked ? "rgb(255, 244, 220)" : "rgb(226, 232, 236)";
+        ctx.beginPath();
+        ctx.arc(at.x, at.y, picked ? 3.3 : 2.2, 0, Math.PI * 2);
+        ctx.fill();
+        solarHits.push({ id: moon.id, x: cx + at.x, y: cy + at.y, r: 14 });
+      }
       ctx.restore();
 
-      const captionY = cy + ringR + 6;
-      const trackY = Math.min(h - 26, captionY + 20);
+      const pickedMoon = URANUS_MOONS.find((moon) => moon.id === moonPick);
+      const caption = pickedMoon ? `${pickedMoon.name[tongue]}. ${pickedMoon.fact[tongue]}` : uranusCaption(season, lang);
+      const captionY = cy + outer + 4;
+      const trackY = Math.min(h - 26, captionY + 18);
       const x0 = 36;
       const x1 = w - 36;
       yearHit.x = x0;
@@ -1354,7 +1381,7 @@ export function GalaxyCanvas({
       if (h > 170) {
         ctx.fillStyle = "rgba(230, 240, 244, 0.94)";
         ctx.font = "12px ui-sans-serif, system-ui, sans-serif";
-        ctx.fillText(uranusCaption(season, lang), w / 2, captionY);
+        ctx.fillText(caption, w / 2, captionY);
       }
       backHit.x = 28;
       backHit.y = 16;
@@ -1369,7 +1396,7 @@ export function GalaxyCanvas({
 
     const drawSolarFamily = (time: number) => {
       if (solarView === "year") {
-        drawUranusYear();
+        drawUranusYear(time);
         return;
       }
       yearHit.live = false;

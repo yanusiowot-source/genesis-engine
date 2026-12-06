@@ -66,3 +66,78 @@ export function uranusCaption(season: UranusSeason, lang: string): string {
   if (ru) return `${y}. Северное лето. Кольца почти плашмя к Солнцу.`;
   return `${y}. Northern summer. The rings are nearly face-on to the Sun.`;
 }
+
+/** Five large moons. Distances are Uranus radii. They share the ring plane. */
+export const URANUS_MOONS = [
+  {
+    id: "miranda",
+    radii: 5.08,
+    days: 1.413,
+    name: { ru: "Миранда", be: "Міранда", en: "Miranda" },
+    fact: {
+      ru: "Ближняя из пяти. Поверхность разломана.",
+      be: "Бліжэйшая з пяці. Паверхня разломаная.",
+      en: "Innermost of the five. The surface is broken.",
+    },
+  },
+  {
+    id: "ariel",
+    radii: 7.53,
+    days: 2.52,
+    name: { ru: "Ариэль", be: "Арыэль", en: "Ariel" },
+    fact: {
+      ru: "Самая светлая. Каньоны моложе соседних.",
+      be: "Самая светлая. Каньёны маладзейшыя.",
+      en: "The brightest. Younger canyons than its neighbors.",
+    },
+  },
+  {
+    id: "umbriel",
+    radii: 10.49,
+    days: 4.144,
+    name: { ru: "Умбриэль", be: "Умбрыэль", en: "Umbriel" },
+    fact: {
+      ru: "Самая тёмная. Светлое кольцо Вунда.",
+      be: "Самая цёмная. Светлае кольца Вунда.",
+      en: "The darkest. The bright ring Wunda.",
+    },
+  },
+  {
+    id: "titania",
+    radii: 17.19,
+    days: 8.706,
+    name: { ru: "Титания", be: "Тытанія", en: "Titania" },
+    fact: {
+      ru: "Самая большая. Длинные каньоны.",
+      be: "Самая вялікая. Доўгія каньёны.",
+      en: "The largest. Long canyons.",
+    },
+  },
+  {
+    id: "oberon",
+    radii: 23.01,
+    days: 13.463,
+    name: { ru: "Оберон", be: "Аберон", en: "Oberon" },
+    fact: {
+      ru: "Дальняя из пяти. Старые кратеры.",
+      be: "Дальняя з пяці. Старыя кратары.",
+      en: "Outermost of the five. Old craters.",
+    },
+  },
+] as const;
+
+export type UranusMoonId = (typeof URANUS_MOONS)[number]["id"];
+
+/** Screen offset in the ring plane. Opening 0 pins every moon to the upright line. */
+export function uranusMoonOffset(
+  radii: number,
+  days: number,
+  opening: number,
+  t: number,
+  phase: number,
+): { x: number; y: number } {
+  const ang = phase + t / days;
+  const open = Math.min(1, Math.abs(opening));
+  return { x: Math.cos(ang) * radii * open, y: Math.sin(ang) * radii };
+}
+
