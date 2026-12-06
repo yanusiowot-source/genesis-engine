@@ -448,7 +448,7 @@ html[data-show="1"] [data-reading] {
 
 @media (min-width: 40.01rem) {
   .sky-stage {
-    grid-template-rows: auto auto minmax(12rem, 1fr) minmax(18rem, 42vh);
+    grid-template-rows: auto auto minmax(11rem, 1fr) auto;
   }
 
   .sky-stage > header,
@@ -459,7 +459,7 @@ html[data-show="1"] [data-reading] {
   .sky-stage > .hud-stack {
     display: flex;
     flex-direction: column;
-    height: 100%;
+    height: auto;
     min-height: 0;
     max-height: none;
     overflow: hidden;
@@ -492,6 +492,44 @@ html[data-show="1"] [data-reading] {
   }
 }
 
+@media (min-width: 40.01rem) and (max-height: 52rem) {
+  .sky-stage > .hud-stack {
+    row-gap: 0.3rem;
+  }
+
+  [data-hud-mandate-label] {
+    display: none;
+  }
+
+  [data-hud-band="actions"] {
+    padding: 0.3rem;
+  }
+
+  [data-hud-band="clock"] .pb-5 {
+    padding-bottom: 0;
+    margin-bottom: -0.25rem;
+  }
+
+  [data-hud-band="clock"] .h-11 {
+    height: 2rem;
+  }
+
+  .sky-stage > .hud-stack > .hud-scroll {
+    min-height: 4.75rem;
+  }
+
+  [data-hud-band="scripture"],
+  [data-hud-catalog] {
+    display: none;
+  }
+}
+
+@media (min-width: 40.01rem) and (max-height: 48rem) {
+  .sky-stage > .hud-stack {
+    row-gap: 0.15rem;
+  }
+}
+
 @media (max-width: 40rem) {
   .hud-scroll {
     display: flex;
@@ -509,6 +547,10 @@ html[data-show="1"] [data-reading] {
 
   .sky-stage > .hud-stack {
     flex-grow: 1.2;
+  }
+
+  .sky-stage > .hud-stack > .hud-scroll {
+    min-height: 4rem;
   }
 }
 
@@ -1029,7 +1071,7 @@ html[data-boot="done"] .arrive-7 { animation-delay: 300ms; }
    31rem: the sheet fills the window. Width 40rem is the phone. */
 @media (max-height: 45rem) {
   .sky-stage {
-    grid-template-rows: auto auto minmax(10rem, 1fr) minmax(16rem, 44vh);
+    grid-template-rows: auto auto minmax(10rem, 1fr) auto;
   }
 
   .sky-stage > .hud-stack {
@@ -1053,7 +1095,7 @@ html[data-boot="done"] .arrive-7 { animation-delay: 300ms; }
     inset: auto;
     z-index: 1;
     order: 2;
-    flex: 1.15 1 0;
+    flex: 1 1 0;
     height: auto;
     min-height: 11rem;
     max-height: none;
@@ -1075,7 +1117,7 @@ html[data-boot="done"] .arrive-7 { animation-delay: 300ms; }
     order: 3;
     display: flex;
     flex-direction: column;
-    flex: 1 1 0;
+    flex: 1.12 1 0;
     grid-row: auto;
     align-self: stretch;
     min-height: 0;
@@ -1109,7 +1151,7 @@ html[data-boot="done"] .arrive-7 { animation-delay: 300ms; }
 
   .sky-stage > .hud-stack > .hud-scroll {
     flex: 1 1 auto;
-    min-height: 2.75rem;
+    min-height: 4.25rem;
   }
 
   .sky-modes button[data-seg] {
