@@ -448,7 +448,7 @@ html[data-show="1"] [data-reading] {
 
 @media (min-width: 40.01rem) {
   .sky-stage {
-    grid-template-rows: auto auto minmax(12rem, 1fr) minmax(16rem, 42vh);
+    grid-template-rows: auto auto minmax(12rem, 1fr) minmax(18rem, 42vh);
   }
 
   .sky-stage > header,
@@ -465,21 +465,18 @@ html[data-show="1"] [data-reading] {
     overflow: hidden;
   }
 
-  .sky-stage > .hud-stack > .hud-scroll {
-    flex: 1 1 auto;
-    min-height: 0;
-    overflow: auto;
-  }
-
-  .sky-stage > .hud-stack > [data-hud-band="clock"],
-  .sky-stage > .hud-stack > [data-hud-band="name"],
-  .sky-stage > .hud-stack > [data-hud-band="corridors"],
-  .sky-stage > .hud-stack > [data-hud-band="actions"] {
+  .sky-stage > .hud-stack > * {
     flex: none;
   }
 
-  [data-hud-band="clock"] .pb-5 {
-    padding-bottom: 0.35rem;
+  .sky-stage > .hud-stack > .hud-scroll {
+    flex: 1 1 auto;
+    min-height: 2.75rem;
+    overflow: auto;
+  }
+
+  .hud-mid > [data-hud-band="fate"] {
+    order: -1;
   }
 
   [data-hud-band="corridors"] {
@@ -489,18 +486,29 @@ html[data-show="1"] [data-reading] {
   }
 
   [data-hud-band="corridors"] > span {
+    flex: none;
     flex-basis: auto;
     white-space: nowrap;
-  }
-
-  .hud-mid > [data-hud-band="fate"] {
-    order: -1;
   }
 }
 
 @media (max-width: 40rem) {
   .hud-scroll {
-    display: contents;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 2.75rem;
+    overflow: auto;
+  }
+}
+
+@media (max-width: 40rem) and (max-height: 48rem) {
+  .sky-stage > .sky-field {
+    flex-grow: 1;
+  }
+
+  .sky-stage > .hud-stack {
+    flex-grow: 1.2;
   }
 }
 
@@ -568,14 +576,28 @@ html[data-show="1"] [data-reading] {
 /* Clock, name, and the reading stay in view. The stack sizes to its text.
    It does not grow an empty middle and push the galaxy off the screen. */
 .hud-stack {
-  display: grid;
-  grid-template-rows: auto auto auto auto auto;
+  display: flex;
+  flex-direction: column;
   align-content: start;
-  row-gap: 0.35rem;
+  row-gap: 0.5rem;
   width: 100%;
   min-height: 0;
   overflow-x: clip;
   overflow-y: auto;
+}
+
+[data-hud-band="clock"] {
+  padding-top: 0.25rem;
+  padding-bottom: 0;
+}
+
+[data-hud-band="clock"] .size-11 {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+[data-hud-band="clock"] .pb-5 {
+  padding-bottom: 0;
 }
 
 .hud-mid {
@@ -617,12 +639,12 @@ html[data-show="1"] [data-reading] {
 }
 
 [data-hud-band="actions"] {
-  order: 1;
+  order: 2;
   background: var(--color-bg);
 }
 
 [data-hud-band="corridors"] {
-  order: 2;
+  order: 1;
 }
 
 .sky-actions {
@@ -1007,7 +1029,7 @@ html[data-boot="done"] .arrive-7 { animation-delay: 300ms; }
    31rem: the sheet fills the window. Width 40rem is the phone. */
 @media (max-height: 45rem) {
   .sky-stage {
-    grid-template-rows: auto auto minmax(8rem, 1fr) minmax(12rem, 48vh);
+    grid-template-rows: auto auto minmax(10rem, 1fr) minmax(16rem, 44vh);
   }
 
   .sky-stage > .hud-stack {
@@ -1031,9 +1053,9 @@ html[data-boot="done"] .arrive-7 { animation-delay: 300ms; }
     inset: auto;
     z-index: 1;
     order: 2;
-    flex: 1 1 auto;
+    flex: 1.15 1 0;
     height: auto;
-    min-height: 13rem;
+    min-height: 11rem;
     max-height: none;
   }
 
@@ -1051,14 +1073,14 @@ html[data-boot="done"] .arrive-7 { animation-delay: 300ms; }
     position: relative;
     z-index: 2;
     order: 3;
-    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
     grid-row: auto;
     align-self: stretch;
-    min-height: 16rem;
-    max-height: min(22rem, 52%);
-    overflow-x: clip;
-    overflow-y: auto;
-    overscroll-behavior: contain;
+    min-height: 0;
+    max-height: none;
+    overflow: hidden;
     background: var(--color-bg);
     padding-bottom: 0.35rem;
   }
@@ -1068,11 +1090,12 @@ html[data-boot="done"] .arrive-7 { animation-delay: 300ms; }
   }
 
   [data-hud-band="actions"] {
-    order: 1;
+    order: 2;
+    background: var(--color-bg);
   }
 
   [data-hud-band="corridors"] {
-    order: 2;
+    order: 1;
   }
 
   .hud-mid {
@@ -1081,7 +1104,12 @@ html[data-boot="done"] .arrive-7 { animation-delay: 300ms; }
   }
 
   .sky-stage > .hud-stack > * {
-    flex-shrink: 0;
+    flex: none;
+  }
+
+  .sky-stage > .hud-stack > .hud-scroll {
+    flex: 1 1 auto;
+    min-height: 2.75rem;
   }
 
   .sky-modes button[data-seg] {
@@ -1145,19 +1173,18 @@ html[data-boot="done"] .arrive-7 { animation-delay: 300ms; }
   }
 
   [data-hud-band="corridors"] {
-    flex-wrap: wrap;
-    min-height: 2.75rem;
-    overflow: visible;
-    row-gap: 0.35rem;
-  }
-
-  [data-hud-band="corridors"]::-webkit-scrollbar {
-    display: none;
+    flex-wrap: nowrap;
+    align-items: center;
+    min-height: 2.5rem;
+    overflow-x: auto;
+    overflow-y: hidden;
   }
 
   [data-hud-band="corridors"] > span {
     display: block;
-    flex-basis: 100%;
+    flex: none;
+    flex-basis: auto;
+    white-space: nowrap;
   }
 
   [data-hud-band="corridors"] .hud-chip {
@@ -1540,6 +1567,17 @@ html[data-show="1"] [data-hud-band="fate"] [data-dispatch] > p {
 @keyframes boot-fill {
   0% { width: 0; }
   100% { width: 100%; }
+}
+
+@media (max-width: 40rem) and (max-height: 48rem) {
+  .sky-stage > .sky-field {
+    flex: 1 1 0;
+    min-height: 10rem;
+  }
+
+  .sky-stage > .hud-stack {
+    flex: 1.35 1 0;
+  }
 }
 
 html[data-boot="done"] #boot {
