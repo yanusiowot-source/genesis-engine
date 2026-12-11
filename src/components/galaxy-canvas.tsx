@@ -61,6 +61,7 @@ import {
   saturnYearT,
 } from "@/lib/universe/saturn";
 import { solarShow } from "@/lib/universe/solar-show";
+import { EXO_CLIMATES, exoFact, exoTitle } from "@/lib/universe/exo-climate";
 import { mulberry32 } from "@/lib/universe/rng";
 import { QUIET_EGGS, type EggFlags } from "@/lib/universe/eggs";
 import type { EncounterKind, SkyEncounter } from "@/lib/universe/encounters";
@@ -492,10 +493,12 @@ export function GalaxyCanvas({
     const solarHits: { id: string; x: number; y: number; r: number }[] = [];
     const yearHit = { x: 0, y: 0, w: 0, h: 0, live: false };
     const backHit = { x: 0, y: 0, r: 0, live: false };
+    const climateHit = { x: 0, y: 0, r: 0, live: false };
     let solarPick = "ur";
-    let solarView: "family" | "year" = "family";
+    let solarView: "family" | "year" | "climate" = "family";
     let yearBody: "ur" | "sa" = "ur";
     let moonPick = "";
+    let climatePick = "trap";
     let uranusYear = URANUS_VOYAGER_YEAR;
     let saturnYear = saturnNow();
     const setYearFromX = (px: number) => {
@@ -695,8 +698,16 @@ export function GalaxyCanvas({
           moonPick = "";
           return;
         }
+        if (climateHit.live && Math.hypot(px - climateHit.x, py - climateHit.y) <= climateHit.r) {
+          solarView = "climate";
+          return;
+        }
         const hit = solarHits.find((body) => Math.hypot(px - body.x, py - body.y) <= body.r);
         if (hit) {
+          if (solarView === "climate") {
+            climatePick = hit.id;
+            return;
+          }
           if (solarView === "year") {
             if (yearBody === "ur") moonPick = moonPick === hit.id ? "" : hit.id;
             return;
@@ -1302,6 +1313,7 @@ export function GalaxyCanvas({
         solarHits.length = 0;
         yearHit.live = false;
         backHit.live = false;
+        climateHit.live = false;
       }
     };
 
@@ -1492,10 +1504,92 @@ export function GalaxyCanvas({
       ctx.fillText(ru ? (be ? "Сям'я" : "Семья") : "Family", 12, 16);
     };
 
+    const drawExoClimate = () => {
+      solarHits.length = 0;
+      yearHit.live = false;
+      climateHit.live = false;
+      const lang = document.documentElement.lang || "en";
+      const be = lang.startsWith("be");
+      const ru = be || lang.startsWith("ru");
+      const y = Math.max(48, Math.min(h * 0.42, h - 64));
+      const gap = Math.max(52, (w - 24) / (EXO_CLIMATES.length + 0.4));
+      const x0 = (w - gap * (EXO_CLIMATES.length - 1)) / 2;
+      ctx.save();
+      ctx.strokeStyle = "rgba(186, 198, 214, 0.22)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x0 - 16, y);
+      ctx.lineTo(x0 + gap * (EXO_CLIMATES.length - 1) + 16, y);
+      ctx.stroke();
+      ctx.font = "600 10px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+      const label = w >= 640;
+      for (let i = 0; i < EXO_CLIMATES.length; i++) {
+        const world = EXO_CLIMATES[i];
+        const x = x0 + gap * i;
+        const picked = climatePick === world.id;
+        ctx.fillStyle = `rgb(${world.rgb[0]},${world.rgb[1]},${world.rgb[2]})`;
+        ctx.beginPath();
+        ctx.arc(x, y, picked ? world.r + 1.4 : world.r, 0, Math.PI * 2);
+        ctx.fill();
+        if (world.id === "cne") {
+          ctx.fillStyle = "rgba(255, 186, 96, 0.85)";
+          ctx.beginPath();
+          ctx.arc(x - 1.2, y - 0.6, 1.3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        if (label || picked) {
+          ctx.fillStyle = picked ? "rgb(236, 244, 248)" : "rgba(214, 224, 232, 0.78)";
+          ctx.fillText(world.name.ru && ru ? world.name[be ? "be" : "ru"] : world.name.en, x, y + world.r + 5);
+        }
+        solarHits.push({ id: world.id, x, y, r: Math.max(18, world.r + 10) });
+      }
+      ctx.fillStyle = "rgba(226, 236, 244, 0.94)";
+      ctx.font = "12px ui-sans-serif, system-ui, sans-serif";
+      const story = exoFact(climatePick, lang);
+      const maxW = w - 24;
+      const words = story.split(" ");
+      const lines: string[] = [];
+      let line = "";
+      for (const word of words) {
+        const next = line ? `${line} ${word}` : word;
+        if (ctx.measureText(next).width > maxW && line) {
+          lines.push(line);
+          line = word;
+        } else line = next;
+      }
+      if (line) lines.push(line);
+      const shown = lines.slice(0, 3);
+      let fy = Math.min(h - 12 - (shown.length - 1) * 15, y + 36);
+      for (const row of shown) {
+        if (fy > h - 8) break;
+        ctx.fillText(row, w / 2, fy);
+        fy += 15;
+      }
+      ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
+      ctx.fillStyle = "rgba(214, 226, 232, 0.8)";
+      ctx.textBaseline = "middle";
+      ctx.fillText(exoTitle(lang), w / 2, Math.max(34, y - 26));
+      backHit.x = 28;
+      backHit.y = 16;
+      backHit.r = 22;
+      backHit.live = true;
+      ctx.textAlign = "left";
+      ctx.fillStyle = "rgba(214, 226, 232, 0.92)";
+      ctx.fillText(ru ? (be ? "Сям'я" : "Семья") : "Family", 12, 16);
+      ctx.restore();
+    };
+
     const drawSolarFamily = (time: number) => {
       if (solarView === "year") {
+        climateHit.live = false;
         if (yearBody === "sa") drawSaturnYear();
         else drawUranusYear(time);
+        return;
+      }
+      if (solarView === "climate") {
+        drawExoClimate();
         return;
       }
       yearHit.live = false;
@@ -1603,6 +1697,15 @@ export function GalaxyCanvas({
           fy += 15;
         }
       }
+      climateHit.x = 36;
+      climateHit.y = 16;
+      climateHit.r = 28;
+      climateHit.live = true;
+      ctx.fillStyle = "rgba(214, 226, 232, 0.88)";
+      ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(ru ? (be ? "Клімат" : "Климат") : "Climate", 12, 16);
       ctx.restore();
     };
 
