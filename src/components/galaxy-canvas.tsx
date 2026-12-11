@@ -60,6 +60,7 @@ import {
   saturnYearFromT,
   saturnYearT,
 } from "@/lib/universe/saturn";
+import { solarShow } from "@/lib/universe/solar-show";
 import { mulberry32 } from "@/lib/universe/rng";
 import { QUIET_EGGS, type EggFlags } from "@/lib/universe/eggs";
 import type { EncounterKind, SkyEncounter } from "@/lib/universe/encounters";
@@ -1503,14 +1504,14 @@ export function GalaxyCanvas({
       const be = lang.startsWith("be");
       const ru = be || lang.startsWith("ru");
       const family = [
-        { id: "me", name: ru ? (be ? "Меркурый" : "Меркурий") : "Mercury", r: 3.1, rgb: [176, 170, 160], year: 0.24, fact: ru ? "Ближе всех. Воздуха нет." : "Closest. No air." },
-        { id: "ve", name: ru ? "Венера" : "Venus", r: 4.1, rgb: [232, 206, 164], year: 0.62, fact: ru ? "Самая горячая поверхность." : "The hottest surface." },
-        { id: "ea", name: ru ? (be ? "Зямля" : "Земля") : "Earth", r: 4.3, rgb: [92, 152, 214], year: 1, fact: ru ? "Вода и одна луна." : "Water, and one moon." },
-        { id: "ma", name: ru ? "Марс" : "Mars", r: 3.5, rgb: [196, 96, 64], year: 1.88, fact: ru ? "Ржавый. Воздух тонкий." : "Rust-red. Thin air." },
-        { id: "ju", name: ru ? "Юпитер" : "Jupiter", r: 7.6, rgb: [214, 176, 128], year: 11.9, fact: ru ? "Самый большой. Газ и красное пятно." : "The largest. Gas, and a red spot." },
-        { id: "sa", name: ru ? "Сатурн" : "Saturn", r: 6.6, rgb: [226, 204, 156], year: 29.5, fact: ru ? "Кольца изо льда." : "Rings of ice." },
-        { id: "ur", name: ru ? "Уран" : "Uranus", r: 6.2, rgb: [118, 214, 206], year: 84, fact: ru ? "Лежит на боку. Вояджер-2 пролетел в 1986." : "Lies on its side. Voyager 2 flew past in 1986." },
-        { id: "ne", name: ru ? "Нептун" : "Neptune", r: 6, rgb: [72, 112, 206], year: 165, fact: ru ? "Ветер быстрее. Тритон идёт против хода." : "Faster wind. Triton orbits backwards." },
+        { id: "me", name: ru ? (be ? "Меркурый" : "Меркурий") : "Mercury", r: 3.1, rgb: [176, 170, 160], year: 0.24 },
+        { id: "ve", name: ru ? "Венера" : "Venus", r: 4.1, rgb: [232, 206, 164], year: 0.62 },
+        { id: "ea", name: ru ? (be ? "Зямля" : "Земля") : "Earth", r: 4.3, rgb: [92, 152, 214], year: 1 },
+        { id: "ma", name: ru ? "Марс" : "Mars", r: 3.5, rgb: [196, 96, 64], year: 1.88 },
+        { id: "ju", name: ru ? "Юпитер" : "Jupiter", r: 7.6, rgb: [214, 176, 128], year: 11.9 },
+        { id: "sa", name: ru ? "Сатурн" : "Saturn", r: 6.6, rgb: [226, 204, 156], year: 29.5 },
+        { id: "ur", name: ru ? "Уран" : "Uranus", r: 6.2, rgb: [118, 214, 206], year: 84 },
+        { id: "ne", name: ru ? "Нептун" : "Neptune", r: 6, rgb: [72, 112, 206], year: 165 },
       ] as const;
       const y = Math.max(34, Math.min(h * 0.42, h - 46));
       const gap = Math.max(28, (w - 28) / (family.length + 1));
@@ -1581,7 +1582,26 @@ export function GalaxyCanvas({
         ctx.fillStyle = "rgba(226, 236, 244, 0.94)";
         ctx.font = "12px ui-sans-serif, system-ui, sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText(pickedBody.fact, w / 2, Math.min(h - 14, y + 28));
+        const story = solarShow(pickedBody.id, lang);
+        const maxW = w - 24;
+        const words = story.split(" ");
+        const lines: string[] = [];
+        let line = "";
+        for (const word of words) {
+          const next = line ? `${line} ${word}` : word;
+          if (ctx.measureText(next).width > maxW && line) {
+            lines.push(line);
+            line = word;
+          } else line = next;
+        }
+        if (line) lines.push(line);
+        const shown = lines.slice(0, 2);
+        let fy = Math.min(h - 14 - (shown.length - 1) * 15, y + 28);
+        for (const row of shown) {
+          if (fy > h - 10) break;
+          ctx.fillText(row, w / 2, fy);
+          fy += 15;
+        }
       }
       ctx.restore();
     };
