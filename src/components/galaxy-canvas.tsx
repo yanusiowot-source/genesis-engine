@@ -1521,6 +1521,13 @@ export function GalaxyCanvas({
       ctx.moveTo(x0 - 16, y);
       ctx.lineTo(x0 + gap * (EXO_CLIMATES.length - 1) + 16, y);
       ctx.stroke();
+      const starX = x0 - Math.min(34, gap * 0.48);
+      if (starX > 18) {
+        ctx.fillStyle = "rgb(255, 214, 120)";
+        ctx.beginPath();
+        ctx.arc(starX, y, 4.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
       ctx.font = "600 10px ui-monospace, SFMono-Regular, Menlo, monospace";
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
@@ -1529,16 +1536,26 @@ export function GalaxyCanvas({
         const world = EXO_CLIMATES[i];
         const x = x0 + gap * i;
         const picked = climatePick === world.id;
+        const radius = picked ? world.r + 1.4 : world.r;
         ctx.fillStyle = `rgb(${world.rgb[0]},${world.rgb[1]},${world.rgb[2]})`;
         ctx.beginPath();
-        ctx.arc(x, y, picked ? world.r + 1.4 : world.r, 0, Math.PI * 2);
+        ctx.arc(x, y, radius, 0, Math.PI * 2);
         ctx.fill();
-        if (world.id === "cne") {
-          ctx.fillStyle = "rgba(255, 186, 96, 0.85)";
-          ctx.beginPath();
-          ctx.arc(x - 1.2, y - 0.6, 1.3, 0, Math.PI * 2);
-          ctx.fill();
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, Math.PI * 2);
+        ctx.clip();
+        if (world.face === "locked") {
+          ctx.fillStyle = "rgba(6, 8, 16, 0.72)";
+          ctx.fillRect(x, y - radius - 1, radius + 2, radius * 2 + 2);
+        } else {
+          const shade = ctx.createLinearGradient(x - radius, y, x + radius, y);
+          shade.addColorStop(0, "rgba(255, 244, 220, 0.28)");
+          shade.addColorStop(1, "rgba(6, 8, 16, 0.38)");
+          ctx.fillStyle = shade;
+          ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
         }
+        ctx.restore();
         if (label || picked) {
           ctx.fillStyle = picked ? "rgb(236, 244, 248)" : "rgba(214, 224, 232, 0.78)";
           ctx.fillText(world.name.ru && ru ? world.name[be ? "be" : "ru"] : world.name.en, x, y + world.r + 5);

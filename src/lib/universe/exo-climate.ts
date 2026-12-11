@@ -6,10 +6,14 @@
 
 export type ClimateTongue = "ru" | "be" | "en";
 
+export type ClimateFace = "locked" | "shared";
+
 export type ExoClimate = {
   id: string;
   r: number;
   rgb: readonly [number, number, number];
+  /** locked: one face toward the star. shared: a thick wind evens the heat. */
+  face: ClimateFace;
   name: Record<ClimateTongue, string>;
   fact: Record<ClimateTongue, string>;
 };
@@ -19,6 +23,7 @@ export const EXO_CLIMATES: readonly ExoClimate[] = [
     id: "peg",
     r: 7.2,
     rgb: [232, 176, 96],
+    face: "shared",
     name: { ru: "51 Пегаса b", be: "51 Пегаса b", en: "51 Pegasi b" },
     fact: {
       ru: "Первый горячий юпитер. День раскалён, тепло разносит ветер.",
@@ -30,6 +35,7 @@ export const EXO_CLIMATES: readonly ExoClimate[] = [
     id: "wasp",
     r: 7.4,
     rgb: [176, 86, 62],
+    face: "locked",
     name: { ru: "WASP-76 b", be: "WASP-76 b", en: "WASP-76 b" },
     fact: {
       ru: "На ночной стороне железо может оседать. Это спектр, не снимок дождя.",
@@ -41,6 +47,7 @@ export const EXO_CLIMATES: readonly ExoClimate[] = [
     id: "trap",
     r: 4.2,
     rgb: [148, 164, 176],
+    face: "locked",
     name: { ru: "TRAPPIST-1 e", be: "TRAPPIST-1 e", en: "TRAPPIST-1 e" },
     fact: {
       ru: "Света меньше, чем у Земли. Воздух не доказан. Такая звезда сама может нарисовать кислород.",
@@ -52,6 +59,7 @@ export const EXO_CLIMATES: readonly ExoClimate[] = [
     id: "k218",
     r: 5.4,
     rgb: [86, 168, 176],
+    face: "shared",
     name: { ru: "K2-18 b", be: "K2-18 b", en: "K2-18 b" },
     fact: {
       ru: "Водород сверху. Океан — гипотеза. След жизни спутали с метаном.",
@@ -63,6 +71,7 @@ export const EXO_CLIMATES: readonly ExoClimate[] = [
     id: "cne",
     r: 3.8,
     rgb: [214, 92, 56],
+    face: "locked",
     name: { ru: "55 Рака e", be: "55 Рака e", en: "55 Cancri e" },
     fact: {
       ru: "Дневная сторона — лава. Если есть воздух, это пар камня.",

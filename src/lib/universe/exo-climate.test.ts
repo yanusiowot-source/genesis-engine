@@ -22,6 +22,11 @@ describe("exoplanet climates", () => {
     assert.match(exoFact("wasp", "ru"), /не снимок/);
     assert.match(exoFact("trap", "ru"), /не доказан/);
     assert.match(exoFact("cne", "en"), /lava/);
+    assert.equal(EXO_CLIMATES.find((world) => world.id === "wasp")?.face, "locked");
+    assert.equal(EXO_CLIMATES.find((world) => world.id === "cne")?.face, "locked");
+    assert.equal(EXO_CLIMATES.find((world) => world.id === "trap")?.face, "locked");
+    assert.equal(EXO_CLIMATES.find((world) => world.id === "k218")?.face, "shared");
+    assert.equal(EXO_CLIMATES.find((world) => world.id === "peg")?.face, "shared");
     assert.match(exoTitle("ru"), /Не наша система/);
   });
 });
