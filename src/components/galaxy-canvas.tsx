@@ -50,6 +50,16 @@ import {
   uranusYearFromT,
   uranusYearT,
 } from "@/lib/universe/uranus";
+import {
+  SATURN_EQUINOX_YEAR,
+  SATURN_NORTH_SOLSTICE,
+  SATURN_SOUTH_SOLSTICE,
+  saturnCaption,
+  saturnNow,
+  saturnSeason,
+  saturnYearFromT,
+  saturnYearT,
+} from "@/lib/universe/saturn";
 import { mulberry32 } from "@/lib/universe/rng";
 import { QUIET_EGGS, type EggFlags } from "@/lib/universe/eggs";
 import type { EncounterKind, SkyEncounter } from "@/lib/universe/encounters";
@@ -483,11 +493,15 @@ export function GalaxyCanvas({
     const backHit = { x: 0, y: 0, r: 0, live: false };
     let solarPick = "ur";
     let solarView: "family" | "year" = "family";
+    let yearBody: "ur" | "sa" = "ur";
     let moonPick = "";
     let uranusYear = URANUS_VOYAGER_YEAR;
-    const setUranusYearFromX = (px: number) => {
+    let saturnYear = saturnNow();
+    const setYearFromX = (px: number) => {
       const span = yearHit.w > 1 ? yearHit.w : 1;
-      uranusYear = uranusYearFromT((px - yearHit.x) / span);
+      const t = (px - yearHit.x) / span;
+      if (yearBody === "sa") saturnYear = saturnYearFromT(t);
+      else uranusYear = uranusYearFromT(t);
     };
     const encHit = { x: 0, y: 0, r: 0, live: false, kind: "wow" as EncounterKind };
     let trauma = 0;
@@ -614,7 +628,7 @@ export function GalaxyCanvas({
       ) {
         dragging = true;
         dragKind = "year";
-        setUranusYearFromX(px);
+        setYearFromX(px);
         canvas.setPointerCapture(event.pointerId);
         return;
       }
@@ -635,7 +649,7 @@ export function GalaxyCanvas({
       dragTravel += Math.hypot(dx, dy);
       if (dragKind === "year") {
         const rect = canvas.getBoundingClientRect();
-        setUranusYearFromX(event.clientX - rect.left);
+        setYearFromX(event.clientX - rect.left);
         lastX = event.clientX;
         lastY = event.clientY;
         return;
@@ -683,13 +697,15 @@ export function GalaxyCanvas({
         const hit = solarHits.find((body) => Math.hypot(px - body.x, py - body.y) <= body.r);
         if (hit) {
           if (solarView === "year") {
-            moonPick = moonPick === hit.id ? "" : hit.id;
+            if (yearBody === "ur") moonPick = moonPick === hit.id ? "" : hit.id;
             return;
           }
-          if (hit.id === "ur" && solarPick === "ur") {
+          if ((hit.id === "ur" || hit.id === "sa") && solarPick === hit.id) {
             solarView = "year";
+            yearBody = hit.id;
             moonPick = "";
-            uranusYear = URANUS_VOYAGER_YEAR;
+            if (hit.id === "ur") uranusYear = URANUS_VOYAGER_YEAR;
+            else saturnYear = saturnNow();
             return;
           }
           solarPick = hit.id;
@@ -1394,9 +1410,91 @@ export function GalaxyCanvas({
       ctx.fillText(ru ? (be ? "Сям'я" : "Семья") : "Family", 12, 16);
     };
 
+    const drawSaturnYear = () => {
+      solarHits.length = 0;
+      const season = saturnSeason(saturnYear);
+      const lang = document.documentElement.lang || "en";
+      const be = lang.startsWith("be");
+      const ru = be || lang.startsWith("ru");
+      const ringR = Math.max(34, Math.min(78, Math.min(w * 0.24, h * 0.2)));
+      const bodyR = ringR * 0.42;
+      const cx = w / 2;
+      const cy = Math.max(ringR + 22, Math.min(h * 0.4, h - ringR - 62));
+      const open = Math.max(0.025, Math.abs(season.opening));
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.strokeStyle = "rgba(226, 206, 164, 0.45)";
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, ringR, ringR * open, 0, Math.PI, 0, true);
+      ctx.stroke();
+      const glow = ctx.createRadialGradient(-bodyR * 0.25, -bodyR * 0.2, bodyR * 0.15, 0, 0, bodyR);
+      glow.addColorStop(0, "rgb(246, 228, 186)");
+      glow.addColorStop(1, "rgb(186, 150, 96)");
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(0, 0, bodyR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(248, 232, 196, 0.95)";
+      ctx.lineWidth = 2.1;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, ringR, ringR * open, 0, 0, Math.PI);
+      ctx.stroke();
+      ctx.restore();
+
+      const captionY = cy + ringR * open + bodyR + 8;
+      const trackY = Math.min(h - 26, Math.max(captionY + 16, h - 36));
+      const x0 = 36;
+      const x1 = w - 36;
+      yearHit.x = x0;
+      yearHit.y = trackY - 16;
+      yearHit.w = Math.max(1, x1 - x0);
+      yearHit.h = 36;
+      yearHit.live = true;
+      ctx.strokeStyle = "rgba(214, 196, 160, 0.5)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x0, trackY);
+      ctx.lineTo(x1, trackY);
+      ctx.stroke();
+      const marks = [SATURN_NORTH_SOLSTICE, SATURN_EQUINOX_YEAR, SATURN_SOUTH_SOLSTICE];
+      ctx.font = "600 10px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+      ctx.fillStyle = "rgba(232, 220, 196, 0.85)";
+      for (const mark of marks) {
+        const x = x0 + saturnYearT(mark) * (x1 - x0);
+        ctx.beginPath();
+        ctx.moveTo(x, trackY - 4);
+        ctx.lineTo(x, trackY + 4);
+        ctx.stroke();
+        ctx.fillText(String(Math.round(mark)), x, trackY + 6);
+      }
+      const knob = x0 + saturnYearT(saturnYear) * (x1 - x0);
+      ctx.fillStyle = "rgb(236, 210, 150)";
+      ctx.beginPath();
+      ctx.arc(knob, trackY, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+      if (h > 150) {
+        ctx.fillStyle = "rgba(236, 228, 210, 0.94)";
+        ctx.font = "12px ui-sans-serif, system-ui, sans-serif";
+        ctx.fillText(saturnCaption(season, lang), w / 2, Math.min(captionY, trackY - 16));
+      }
+      backHit.x = 28;
+      backHit.y = 16;
+      backHit.r = 22;
+      backHit.live = true;
+      ctx.fillStyle = "rgba(232, 220, 196, 0.9)";
+      ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(ru ? (be ? "Сям'я" : "Семья") : "Family", 12, 16);
+    };
+
     const drawSolarFamily = (time: number) => {
       if (solarView === "year") {
-        drawUranusYear(time);
+        if (yearBody === "sa") drawSaturnYear();
+        else drawUranusYear(time);
         return;
       }
       yearHit.live = false;

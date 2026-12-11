@@ -6,7 +6,7 @@
  * One orbit is 84.0205 years. A season is a quarter of that.
  */
 
-const DEG = Math.PI / 180;
+import { sunSeason, type RingSeason } from "./ring-season.ts";
 
 export const URANUS_YEAR_YR = 84.0205;
 export const URANUS_OBLIQUITY_DEG = 97.77;
@@ -18,23 +18,11 @@ export const URANUS_VOYAGER_YEAR = 1986 + 23 / 365;
 export const URANUS_SOUTH_SOLSTICE = URANUS_EQUINOX_YEAR - URANUS_YEAR_YR / 4;
 export const URANUS_NORTH_SOLSTICE = URANUS_EQUINOX_YEAR + URANUS_YEAR_YR / 4;
 
-export type UranusPole = "north" | "south" | "equator";
-
-export type UranusSeason = {
-  year: number;
-  /** Subsolar latitude in degrees. North is positive. */
-  subsolarDeg: number;
-  /** Ring opening from the Sun. 0 is edge-on, ±1 would be face-on. North is positive. */
-  opening: number;
-  pole: UranusPole;
-};
+export type UranusPole = RingSeason["pole"];
+export type UranusSeason = RingSeason;
 
 export function uranusSeason(year: number): UranusSeason {
-  const turn = ((year - URANUS_EQUINOX_YEAR) / URANUS_YEAR_YR) * Math.PI * 2;
-  const sub = Math.asin(Math.sin(URANUS_OBLIQUITY_DEG * DEG) * Math.sin(turn));
-  const subsolarDeg = sub / DEG;
-  const pole: UranusPole = Math.abs(subsolarDeg) < 8 ? "equator" : subsolarDeg > 0 ? "north" : "south";
-  return { year, subsolarDeg, opening: Math.sin(sub), pole };
+  return sunSeason(year, URANUS_EQUINOX_YEAR, URANUS_YEAR_YR, URANUS_OBLIQUITY_DEG);
 }
 
 /** Slider position. 0 is the southern solstice, 1 is the next northern one. */
