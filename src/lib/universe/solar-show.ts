@@ -42,9 +42,9 @@ export const SOLAR_SHOW: Record<string, Record<ShowTongue, string>> = {
     en: "One pole faces the Sun for decades. Tap again for that year.",
   },
   ne: {
-    ru: "Самые быстрые ветры в семье. Тритон идёт против общего хода.",
-    be: "Самыя хуткія вятры ў сям'і. Трытон ідзе супраць агульнага ходу.",
-    en: "The fastest winds in the family. Triton orbits backwards.",
+    ru: "Тритон идёт назад. Ещё раз — круг с 1846.",
+    be: "Трытон ідзе назад. Яшчэ раз — круг з 1846.",
+    en: "Triton orbits backwards. Tap again for the lap since 1846.",
   },
 };
 
