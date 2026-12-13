@@ -20,6 +20,9 @@ describe("planetarium show", () => {
     assert.doesNotMatch(solarShow("ju", "ru"), /Ещё раз/);
     assert.match(solarShow("ma", "ru"), /вдвое/);
     assert.equal(solarShow("ne", "be").includes("Трытон"), true);
+    assert.match(solarShow("su", "ru"), /около 8 минут/);
+    assert.doesNotMatch(solarShow("su", "ru"), /Ещё раз/);
+    assert.ok(solarShow("su", "en").length < 110);
   });
 
   it("does not call Saturn's rings face-on", () => {

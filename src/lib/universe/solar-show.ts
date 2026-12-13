@@ -46,6 +46,11 @@ export const SOLAR_SHOW: Record<string, Record<ShowTongue, string>> = {
     be: "Трытон ідзе назад. Яшчэ раз — круг з 1846.",
     en: "Triton orbits backwards. Tap again for the lap since 1846.",
   },
+  su: {
+    ru: "Это звезда, не планета. Свет до Земли идёт около 8 минут.",
+    be: "Гэта зорка, не планета. Святло да Зямлі ідзе каля 8 хвілін.",
+    en: "This is a star, not a planet. Light takes about 8 minutes to reach Earth.",
+  },
 };
 
 export function solarShow(id: string, lang: string): string {

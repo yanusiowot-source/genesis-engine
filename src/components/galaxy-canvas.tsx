@@ -2117,18 +2117,27 @@ export function GalaxyCanvas({
       const y = Math.max(34, Math.min(h * 0.42, h - 46));
       const gap = Math.max(28, (w - 28) / (family.length + 1));
       const x0 = (w - gap * family.length) / 2 + gap * 0.15;
+      const sunX = Math.max(14, Math.min(x0 - 30, x0 - gap * 0.72));
+      const sunPicked = solarPick === "su";
       solarHits.length = 0;
       ctx.save();
       ctx.strokeStyle = "rgba(186, 198, 214, 0.28)";
       ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.moveTo(x0 - 8, y);
+      ctx.moveTo(sunX, y);
       ctx.lineTo(x0 + gap * (family.length - 1) + 10, y);
       ctx.stroke();
+      if (sunPicked) {
+        ctx.strokeStyle = "rgba(255, 214, 120, 0.75)";
+        ctx.beginPath();
+        ctx.arc(sunX, y, 11, 0, Math.PI * 2);
+        ctx.stroke();
+      }
       ctx.fillStyle = "rgb(255, 214, 120)";
       ctx.beginPath();
-      ctx.arc(x0 - gap * 0.72, y, 5.5, 0, Math.PI * 2);
+      ctx.arc(sunX, y, 6.5, 0, Math.PI * 2);
       ctx.fill();
+      solarHits.push({ id: "su", x: sunX, y, r: 14 });
       ctx.font = "600 10px ui-monospace, SFMono-Regular, Menlo, monospace";
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
@@ -2191,11 +2200,12 @@ export function GalaxyCanvas({
         solarHits.push({ id: body.id, x, y: py, r: Math.max(16, body.r + 8) });
       }
       const pickedBody = family.find((body) => body.id === solarPick);
-      if (pickedBody && h > 160) {
+      const storyId = pickedBody?.id ?? (solarPick === "su" ? "su" : "");
+      if (storyId && h > 160) {
         ctx.fillStyle = "rgba(226, 236, 244, 0.94)";
         ctx.font = "12px ui-sans-serif, system-ui, sans-serif";
         ctx.textAlign = "center";
-        const story = solarShow(pickedBody.id, lang);
+        const story = solarShow(storyId, lang);
         const maxW = w - 24;
         const words = story.split(" ");
         const lines: string[] = [];
