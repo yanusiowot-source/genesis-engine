@@ -108,6 +108,7 @@ import {
   venusDaysT,
 } from "@/lib/universe/venus";
 import { besideToday } from "@/lib/universe/same-day";
+import { lightLabel } from "@/lib/universe/light-time";
 import { solarShow } from "@/lib/universe/solar-show";
 import { EXO_CLIMATES, exoFact, exoTitle } from "@/lib/universe/exo-climate";
 import { mulberry32 } from "@/lib/universe/rng";
@@ -2193,7 +2194,10 @@ export function GalaxyCanvas({
           ctx.stroke();
           ctx.restore();
         }
-        if (label || picked) {
+        if (sunPicked) {
+          ctx.fillStyle = "rgba(255, 220, 150, 0.92)";
+          ctx.fillText(lightLabel(body.id, lang), x, py + body.r + 4);
+        } else if (label || picked) {
           ctx.fillStyle = picked ? "rgb(236, 244, 248)" : "rgba(214, 224, 232, 0.78)";
           ctx.fillText(body.name, x, py + body.r + 4);
         }
