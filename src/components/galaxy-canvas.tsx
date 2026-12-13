@@ -109,6 +109,7 @@ import {
 } from "@/lib/universe/venus";
 import { besideToday } from "@/lib/universe/same-day";
 import { lightLabel } from "@/lib/universe/light-time";
+import { moonGap } from "@/lib/universe/moon";
 import { solarShow } from "@/lib/universe/solar-show";
 import { EXO_CLIMATES, exoFact, exoTitle } from "@/lib/universe/exo-climate";
 import { mulberry32 } from "@/lib/universe/rng";
@@ -2182,6 +2183,10 @@ export function GalaxyCanvas({
           ctx.beginPath();
           ctx.arc(x + body.r + 3.2, py - 1.5, 1.15, 0, Math.PI * 2);
           ctx.fill();
+          if (picked && py - body.r - 12 > 36) {
+            ctx.fillStyle = "rgba(226, 236, 244, 0.9)";
+            ctx.fillText(moonGap(lang), x + body.r + 3.2, py - body.r - 8);
+          }
         }
         if (body.id === "sa" || body.id === "ur") {
           ctx.save();
