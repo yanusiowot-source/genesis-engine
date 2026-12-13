@@ -27,9 +27,9 @@ export const SOLAR_SHOW: Record<string, Record<ShowTongue, string>> = {
     en: "Olympus Mons is more than twice Everest. Tap again for the season.",
   },
   ju: {
-    ru: "Пятно — буря шире Земли. Юпитер тяжелее всех прочих планет вместе.",
-    be: "Пляма — бура шырэйшая за Зямлю. Юпітэр цяжэйшы за астатнія разам.",
-    en: "The spot is a storm wider than Earth. Jupiter outweighs the other planets together.",
+    ru: "Пятно — буря шире Земли. Наклон 3°: времён года почти нет.",
+    be: "Пляма — бура шырэйшая за Зямлю. Нахіл 3°: пор года амаль няма.",
+    en: "The spot is a storm wider than Earth. Tilt is 3°: almost no seasons.",
   },
   sa: {
     ru: "Кольца из льда, тоньше километра. Ещё раз — их год.",

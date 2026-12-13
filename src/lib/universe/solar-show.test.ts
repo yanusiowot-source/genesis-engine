@@ -16,6 +16,8 @@ describe("planetarium show", () => {
     assert.match(solarShow("me", "ru"), /длиннее года/);
     assert.match(solarShow("ve", "ru"), /на западе/);
     assert.match(solarShow("ju", "ru"), /шире Земли/);
+    assert.match(solarShow("ju", "ru"), /3°/);
+    assert.doesNotMatch(solarShow("ju", "ru"), /Ещё раз/);
     assert.match(solarShow("ma", "ru"), /вдвое/);
     assert.equal(solarShow("ne", "be").includes("Трытон"), true);
   });

@@ -1883,6 +1883,18 @@ export function GalaxyCanvas({
           ctx.beginPath();
           ctx.arc(x + 2.2, py + 1.4, 1.5, 0, Math.PI * 2);
           ctx.fill();
+          if (picked) {
+            ctx.save();
+            ctx.translate(x, py);
+            ctx.rotate((3.13 * Math.PI) / 180);
+            ctx.strokeStyle = "rgba(236, 220, 180, 0.85)";
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(0, -body.r - 7);
+            ctx.lineTo(0, body.r + 2);
+            ctx.stroke();
+            ctx.restore();
+          }
         }
         if (body.id === "ea") {
           ctx.fillStyle = "rgb(236, 242, 248)";
