@@ -7,9 +7,9 @@ export type ShowTongue = "ru" | "be" | "en";
 
 export const SOLAR_SHOW: Record<string, Record<ShowTongue, string>> = {
   me: {
-    ru: "Год — 88 земных дней, сутки — 176. День длиннее года.",
-    be: "Год — 88 зямных дзён, сонечныя суткі — 176. Дзень даўжэйшы за год.",
-    en: "A year is 88 Earth days, a day is 176. The day outlasts the year.",
+    ru: "День длиннее года: 88 и 176 дней. Ещё раз — два оборота.",
+    be: "Дзень даўжэйшы за год: 88 і 176 дзён. Яшчэ раз — два абароты.",
+    en: "The day outlasts the year: 88 and 176 days. Tap again for two orbits.",
   },
   ve: {
     ru: "Горячее Меркурия: газ не выпускает тепло. Солнце встаёт на западе.",

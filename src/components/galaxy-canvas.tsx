@@ -92,6 +92,13 @@ import {
   neptuneYearFromT,
   neptuneYearT,
 } from "@/lib/universe/neptune";
+import {
+  MERCURY_ORBITS,
+  mercuryAside,
+  mercuryCaption,
+  mercuryOrbitsFromT,
+  mercuryOrbitsT,
+} from "@/lib/universe/mercury";
 import { besideToday } from "@/lib/universe/same-day";
 import { solarShow } from "@/lib/universe/solar-show";
 import { EXO_CLIMATES, exoFact, exoTitle } from "@/lib/universe/exo-climate";
@@ -529,7 +536,7 @@ export function GalaxyCanvas({
     const climateHit = { x: 0, y: 0, r: 0, live: false };
     let solarPick = "ur";
     let solarView: "family" | "year" | "climate" = "family";
-    let yearBody: "ur" | "sa" | "ea" | "ma" | "ne" = "ur";
+    let yearBody: "ur" | "sa" | "ea" | "ma" | "ne" | "me" = "ur";
     let moonPick = "";
     let climatePick = "trap";
     let uranusYear = URANUS_VOYAGER_YEAR;
@@ -537,6 +544,7 @@ export function GalaxyCanvas({
     let earthYear = earthNow();
     let marsYear = marsNow();
     let neptuneYear = neptuneNow();
+    let mercuryOrbits = MERCURY_ORBITS;
     const setYearFromX = (px: number) => {
       const span = yearHit.w > 1 ? yearHit.w : 1;
       const t = (px - yearHit.x) / span;
@@ -544,6 +552,7 @@ export function GalaxyCanvas({
       else if (yearBody === "ea") earthYear = earthYearFromT(t);
       else if (yearBody === "ma") marsYear = marsYearFromT(t);
       else if (yearBody === "ne") neptuneYear = neptuneYearFromT(t);
+      else if (yearBody === "me") mercuryOrbits = mercuryOrbitsFromT(t);
       else uranusYear = uranusYearFromT(t);
     };
     const encHit = { x: 0, y: 0, r: 0, live: false, kind: "wow" as EncounterKind };
@@ -751,7 +760,7 @@ export function GalaxyCanvas({
             if (yearBody === "ur") moonPick = moonPick === hit.id ? "" : hit.id;
             return;
           }
-          if ((hit.id === "ur" || hit.id === "sa" || hit.id === "ea" || hit.id === "ma" || hit.id === "ne") && solarPick === hit.id) {
+          if ((hit.id === "ur" || hit.id === "sa" || hit.id === "ea" || hit.id === "ma" || hit.id === "ne" || hit.id === "me") && solarPick === hit.id) {
             solarView = "year";
             yearBody = hit.id;
             moonPick = "";
@@ -759,7 +768,8 @@ export function GalaxyCanvas({
             else if (hit.id === "sa") saturnYear = saturnNow();
             else if (hit.id === "ea") earthYear = earthNow();
             else if (hit.id === "ma") marsYear = marsNow();
-            else neptuneYear = neptuneNow();
+            else if (hit.id === "ne") neptuneYear = neptuneNow();
+            else mercuryOrbits = MERCURY_ORBITS;
             return;
           }
           solarPick = hit.id;
@@ -1917,6 +1927,81 @@ export function GalaxyCanvas({
       drawChip(ru ? (be ? "Сям'я" : "Семья") : "Family", backHit);
     };
 
+    const drawMercuryYear = () => {
+      solarHits.length = 0;
+      const lang = document.documentElement.lang || "en";
+      const be = lang.startsWith("be");
+      const ru = be || lang.startsWith("ru");
+      const bodyR = Math.max(26, Math.min(48, Math.min(w, h) * 0.14));
+      const cx = w / 2 + 16;
+      const cy = Math.max(bodyR + 28, Math.min(h * 0.4, h - bodyR - 70));
+      const mark = Math.PI * (1 + mercuryOrbits);
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.fillStyle = "rgb(255, 214, 120)";
+      ctx.beginPath();
+      ctx.arc(-bodyR - 46, 0, 6, 0, Math.PI * 2);
+      ctx.fill();
+      const glow = ctx.createRadialGradient(-bodyR * 0.25, -bodyR * 0.2, bodyR * 0.2, 0, 0, bodyR);
+      glow.addColorStop(0, "rgb(196, 186, 170)");
+      glow.addColorStop(1, "rgb(120, 112, 102)");
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(0, 0, bodyR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "rgb(236, 214, 170)";
+      ctx.beginPath();
+      ctx.arc(Math.cos(mark) * bodyR * 0.62, Math.sin(mark) * bodyR * 0.62, Math.max(3, bodyR * 0.12), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      const captionY = cy + bodyR + 16;
+      const trackY = Math.min(h - 26, Math.max(captionY + 18, h - 36));
+      const x0 = 36;
+      const x1 = w - 36;
+      yearHit.x = x0;
+      yearHit.y = trackY - 16;
+      yearHit.w = Math.max(1, x1 - x0);
+      yearHit.h = 36;
+      yearHit.live = true;
+      ctx.strokeStyle = "rgba(196, 186, 170, 0.55)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x0, trackY);
+      ctx.lineTo(x1, trackY);
+      ctx.stroke();
+      ctx.font = "600 10px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+      ctx.fillStyle = "rgba(220, 210, 196, 0.9)";
+      for (const lap of [1, 2]) {
+        const x = x0 + mercuryOrbitsT(lap) * (x1 - x0);
+        ctx.beginPath();
+        ctx.moveTo(x, trackY - 4);
+        ctx.lineTo(x, trackY + 4);
+        ctx.stroke();
+        ctx.fillText(String(lap), x, trackY + 6);
+      }
+      const knob = x0 + mercuryOrbitsT(mercuryOrbits) * (x1 - x0);
+      ctx.fillStyle = "rgb(220, 200, 160)";
+      ctx.beginPath();
+      ctx.arc(knob, trackY, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+      if (h > 150) {
+        ctx.fillStyle = "rgba(232, 224, 210, 0.94)";
+        ctx.font = "12px ui-sans-serif, system-ui, sans-serif";
+        ctx.textAlign = "center";
+        const capY = Math.min(captionY, trackY - 16);
+        ctx.fillText(mercuryCaption(mercuryOrbits, lang), w / 2, capY);
+        if (trackY - capY > 40) {
+          ctx.fillStyle = "rgba(196, 186, 170, 0.8)";
+          ctx.font = "11px ui-sans-serif, system-ui, sans-serif";
+          ctx.fillText(mercuryAside(lang), w / 2, capY + 16);
+        }
+      }
+      drawChip(ru ? (be ? "Сям'я" : "Семья") : "Family", backHit);
+    };
+
     const drawSolarFamily = (time: number) => {
       if (solarView === "year") {
         climateHit.live = false;
@@ -1924,6 +2009,7 @@ export function GalaxyCanvas({
         else if (yearBody === "ea") drawEarthYear();
         else if (yearBody === "ma") drawMarsYear();
         else if (yearBody === "ne") drawNeptuneYear();
+        else if (yearBody === "me") drawMercuryYear();
         else drawUranusYear(time);
         return;
       }
