@@ -1734,7 +1734,7 @@ const en: Copy = {
       three: "Three equal masses, Newton's law. The bright ring holds. Shift the middle one by a hair and the line becomes a forest. There is no general formula. This is not the model's sky.",
     },
     solarLine:
-      "Our system, not to scale. Uranus lies on its side: methane makes it cyan, and the rings stand nearly upright.",
+      "Not to scale. Tap a planet for one true thing. Tap again for its year.",
     evolve: "Play cosmic time",
     evolving: "Pause cosmic time",
     now: "now",

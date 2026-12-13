@@ -1345,6 +1345,31 @@ export function GalaxyCanvas({
       }
     };
 
+    const drawChip = (label: string, hit: { x: number; y: number; r: number; live: boolean }) => {
+      ctx.save();
+      ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
+      const chipW = Math.max(52, ctx.measureText(label).width + 18);
+      const chipH = 24;
+      const x = 8;
+      const y = 6;
+      hit.x = x + chipW / 2;
+      hit.y = y + chipH / 2;
+      hit.r = Math.hypot(chipW, chipH) / 2 + 4;
+      hit.live = true;
+      ctx.beginPath();
+      ctx.roundRect(x, y, chipW, chipH, 12);
+      ctx.fillStyle = "rgba(8, 12, 20, 0.55)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(214, 226, 232, 0.42)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.fillStyle = "rgba(232, 240, 244, 0.96)";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(label, x + 9, y + chipH / 2);
+      ctx.restore();
+    };
+
     const drawUranusYear = (time: number) => {
       solarHits.length = 0;
       const season = uranusSeason(uranusYear);
@@ -1440,15 +1465,7 @@ export function GalaxyCanvas({
         ctx.font = "12px ui-sans-serif, system-ui, sans-serif";
         ctx.fillText(caption, w / 2, captionY);
       }
-      backHit.x = 28;
-      backHit.y = 16;
-      backHit.r = 22;
-      backHit.live = true;
-      ctx.fillStyle = "rgba(214, 226, 232, 0.88)";
-      ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
-      ctx.textAlign = "left";
-      ctx.textBaseline = "middle";
-      ctx.fillText(ru ? (be ? "Сям'я" : "Семья") : "Family", 12, 16);
+      drawChip(ru ? (be ? "Сям'я" : "Семья") : "Family", backHit);
     };
 
     const drawSaturnYear = () => {
@@ -1521,15 +1538,7 @@ export function GalaxyCanvas({
         ctx.font = "12px ui-sans-serif, system-ui, sans-serif";
         ctx.fillText(saturnCaption(season, lang), w / 2, Math.min(captionY, trackY - 16));
       }
-      backHit.x = 28;
-      backHit.y = 16;
-      backHit.r = 22;
-      backHit.live = true;
-      ctx.fillStyle = "rgba(232, 220, 196, 0.9)";
-      ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
-      ctx.textAlign = "left";
-      ctx.textBaseline = "middle";
-      ctx.fillText(ru ? (be ? "Сям'я" : "Семья") : "Family", 12, 16);
+      drawChip(ru ? (be ? "Сям'я" : "Семья") : "Family", backHit);
     };
 
     const drawEarthYear = () => {
@@ -1615,15 +1624,7 @@ export function GalaxyCanvas({
         ctx.font = "12px ui-sans-serif, system-ui, sans-serif";
         ctx.fillText(earthCaption(season, lang), w / 2, Math.min(captionY, trackY - 16));
       }
-      backHit.x = 28;
-      backHit.y = 16;
-      backHit.r = 22;
-      backHit.live = true;
-      ctx.fillStyle = "rgba(214, 226, 232, 0.92)";
-      ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
-      ctx.textAlign = "left";
-      ctx.textBaseline = "middle";
-      ctx.fillText(ru ? (be ? "Сям'я" : "Семья") : "Family", 12, 16);
+      drawChip(ru ? (be ? "Сям'я" : "Семья") : "Family", backHit);
     };
 
     const drawExoClimate = () => {
@@ -1709,14 +1710,8 @@ export function GalaxyCanvas({
       ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
       ctx.fillStyle = "rgba(214, 226, 232, 0.8)";
       ctx.textBaseline = "middle";
-      ctx.fillText(exoTitle(lang), w / 2, Math.max(34, y - 26));
-      backHit.x = 28;
-      backHit.y = 16;
-      backHit.r = 22;
-      backHit.live = true;
-      ctx.textAlign = "left";
-      ctx.fillStyle = "rgba(214, 226, 232, 0.92)";
-      ctx.fillText(ru ? (be ? "Сям'я" : "Семья") : "Family", 12, 16);
+      ctx.fillText(exoTitle(lang), w / 2, Math.max(48, y - 22));
+      drawChip(ru ? (be ? "Сям'я" : "Семья") : "Family", backHit);
       ctx.restore();
     };
 
@@ -1802,15 +1797,7 @@ export function GalaxyCanvas({
         ctx.font = "12px ui-sans-serif, system-ui, sans-serif";
         ctx.fillText(marsCaption(marsYear, lang), w / 2, Math.min(captionY, trackY - 16));
       }
-      backHit.x = 28;
-      backHit.y = 16;
-      backHit.r = 22;
-      backHit.live = true;
-      ctx.fillStyle = "rgba(236, 220, 206, 0.92)";
-      ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
-      ctx.textAlign = "left";
-      ctx.textBaseline = "middle";
-      ctx.fillText(ru ? (be ? "Сям'я" : "Семья") : "Family", 12, 16);
+      drawChip(ru ? (be ? "Сям'я" : "Семья") : "Family", backHit);
     };
 
     const drawSolarFamily = (time: number) => {
@@ -1931,15 +1918,7 @@ export function GalaxyCanvas({
           fy += 15;
         }
       }
-      climateHit.x = 36;
-      climateHit.y = 16;
-      climateHit.r = 28;
-      climateHit.live = true;
-      ctx.fillStyle = "rgba(214, 226, 232, 0.88)";
-      ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
-      ctx.textAlign = "left";
-      ctx.textBaseline = "middle";
-      ctx.fillText(ru ? (be ? "Клімат" : "Климат") : "Climate", 12, 16);
+      drawChip(ru ? (be ? "Клімат" : "Климат") : "Climate", climateHit);
       ctx.restore();
     };
 
