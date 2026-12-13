@@ -82,6 +82,7 @@ import {
   marsYearFromT,
   marsYearT,
 } from "@/lib/universe/mars";
+import { besideToday } from "@/lib/universe/same-day";
 import { solarShow } from "@/lib/universe/solar-show";
 import { EXO_CLIMATES, exoFact, exoTitle } from "@/lib/universe/exo-climate";
 import { mulberry32 } from "@/lib/universe/rng";
@@ -1622,7 +1623,14 @@ export function GalaxyCanvas({
       if (h > 150) {
         ctx.fillStyle = "rgba(226, 236, 244, 0.94)";
         ctx.font = "12px ui-sans-serif, system-ui, sans-serif";
-        ctx.fillText(earthCaption(season, lang), w / 2, Math.min(captionY, trackY - 16));
+        ctx.textAlign = "center";
+        const capY = Math.min(captionY, trackY - 16);
+        ctx.fillText(earthCaption(season, lang), w / 2, capY);
+        if (trackY - capY > 40) {
+          ctx.fillStyle = "rgba(196, 214, 226, 0.8)";
+          ctx.font = "11px ui-sans-serif, system-ui, sans-serif";
+          ctx.fillText(besideToday("ea", lang), w / 2, capY + 16);
+        }
       }
       drawChip(ru ? (be ? "Сям'я" : "Семья") : "Family", backHit);
     };
@@ -1795,7 +1803,14 @@ export function GalaxyCanvas({
       if (h > 150) {
         ctx.fillStyle = "rgba(236, 224, 210, 0.94)";
         ctx.font = "12px ui-sans-serif, system-ui, sans-serif";
-        ctx.fillText(marsCaption(marsYear, lang), w / 2, Math.min(captionY, trackY - 16));
+        ctx.textAlign = "center";
+        const capY = Math.min(captionY, trackY - 16);
+        ctx.fillText(marsCaption(marsYear, lang), w / 2, capY);
+        if (trackY - capY > 40) {
+          ctx.fillStyle = "rgba(210, 186, 166, 0.8)";
+          ctx.font = "11px ui-sans-serif, system-ui, sans-serif";
+          ctx.fillText(besideToday("ma", lang), w / 2, capY + 16);
+        }
       }
       drawChip(ru ? (be ? "Сям'я" : "Семья") : "Family", backHit);
     };

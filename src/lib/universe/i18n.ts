@@ -1733,8 +1733,7 @@ const en: Copy = {
       collision: "Stars beyond the tidal radius become tails. Not GADGET. Mass ratio sets the remnant.",
       three: "Three equal masses, Newton's law. The bright ring holds. Shift the middle one by a hair and the line becomes a forest. There is no general formula. This is not the model's sky.",
     },
-    solarLine:
-      "Not to scale. Tap a planet for one true thing. Tap again for its year.",
+    solarLine: "Not to scale. Tap a planet for one true thing about it.",
     evolve: "Play cosmic time",
     evolving: "Pause cosmic time",
     now: "now",
