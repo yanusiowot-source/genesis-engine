@@ -22,9 +22,9 @@ export const SOLAR_SHOW: Record<string, Record<ShowTongue, string>> = {
     en: "Rain reaches the rock. Tap again for why it is winter.",
   },
   ma: {
-    ru: "Ржавый. Олимп больше чем вдвое выше Эвереста.",
-    be: "Іржавы. Алімп больш чым удвая вышэйшы за Эверэст.",
-    en: "Rust-red. Olympus Mons is more than twice Everest.",
+    ru: "Олимп больше чем вдвое выше Эвереста. Ещё раз — какой там сезон.",
+    be: "Алімп больш чым удвая вышэйшы за Эверэст. Яшчэ раз — які там сезон.",
+    en: "Olympus Mons is more than twice Everest. Tap again for the season.",
   },
   ju: {
     ru: "Пятно — буря шире Земли. Юпитер тяжелее всех прочих планет вместе.",
