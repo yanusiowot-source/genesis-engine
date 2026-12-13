@@ -17,9 +17,9 @@ export const SOLAR_SHOW: Record<string, Record<ShowTongue, string>> = {
     en: "Hotter than Mercury: the gas holds the heat. The Sun rises in the west.",
   },
   ea: {
-    ru: "Дождь здесь доходит до камня. Одна Луна качает приливы.",
-    be: "Дождж тут даходзіць да каменя. Адна Луна гайдае прылівы.",
-    en: "Rain here reaches the rock. One Moon pulls the tides.",
+    ru: "Дождь доходит до камня. Ещё раз — почему сейчас зима.",
+    be: "Дождж даходзіць да каменя. Яшчэ раз — чаму цяпер зіма.",
+    en: "Rain reaches the rock. Tap again for why it is winter.",
   },
   ma: {
     ru: "Ржавый. Олимп больше чем вдвое выше Эвереста.",
