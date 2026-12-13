@@ -12,9 +12,9 @@ export const SOLAR_SHOW: Record<string, Record<ShowTongue, string>> = {
     en: "The day outlasts the year: 88 and 176 days. Tap again for two orbits.",
   },
   ve: {
-    ru: "Горячее Меркурия: газ не выпускает тепло. Солнце встаёт на западе.",
-    be: "Гарачэй за Меркурый: газ трымае цяпло. Сонца ўстае на захадзе.",
-    en: "Hotter than Mercury: the gas holds the heat. The Sun rises in the west.",
+    ru: "Газ держит тепло. Солнце встаёт на западе. Ещё раз — 117, не 243.",
+    be: "Газ трымае цяпло. Сонца ўстае на захадзе. Яшчэ раз — 117, не 243.",
+    en: "The gas holds the heat. The Sun rises in the west. Tap again for 117, not 243.",
   },
   ea: {
     ru: "Дождь доходит до камня. Ещё раз — почему сейчас зима.",
