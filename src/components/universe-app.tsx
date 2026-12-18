@@ -2920,6 +2920,7 @@ export function UniverseApp() {
           </div>
           </div>
           </div>
+          {mode === "planetarium" && ours ? null : (
           <div className="hud-chips" data-hud-band="corridors" aria-live="polite" aria-label={copy.windowNote}>
             <span className="basis-full font-mono text-[0.6875rem] tracking-[0.12em] text-fg-subtle">
               {copy.windowNote}
@@ -3059,6 +3060,7 @@ export function UniverseApp() {
               </button>
             ) : null}
           </div>
+          )}
           <div className="arrive arrive-7 glass flex shrink-0 flex-col gap-2 rounded-[var(--radius-xl)] p-1.5" data-hud-band="actions">
             <div className="sky-actions flex min-w-0 flex-wrap items-start gap-2">
             <div className="hud-actions min-w-[min(100%,16rem)] flex-1 basis-[16rem]">

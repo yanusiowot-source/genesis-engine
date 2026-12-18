@@ -70,6 +70,32 @@ export function solarShow(id: string, lang: string): string {
   return line.en;
 }
 
+const WORLD_NAME: Record<string, Record<ShowTongue, string>> = {
+  su: { ru: "Солнце", be: "Сонца", en: "Sun" },
+  me: { ru: "Меркурий", be: "Меркурый", en: "Mercury" },
+  ve: { ru: "Венера", be: "Венера", en: "Venus" },
+  ea: { ru: "Земля", be: "Зямля", en: "Earth" },
+  ma: { ru: "Марс", be: "Марс", en: "Mars" },
+  ju: { ru: "Юпитер", be: "Юпітэр", en: "Jupiter" },
+  sa: { ru: "Сатурн", be: "Сатурн", en: "Saturn" },
+  ur: { ru: "Уран", be: "Уран", en: "Uranus" },
+  ne: { ru: "Нептун", be: "Нептун", en: "Neptune" },
+};
+
+export function worldName(id: string, lang: string): string {
+  const row = WORLD_NAME[id];
+  if (!row) return "";
+  if (lang.startsWith("be")) return row.be;
+  if (lang.startsWith("ru")) return row.ru;
+  return row.en;
+}
+
+export function namedLine(id: string, line: string, lang: string): string {
+  const name = worldName(id, lang);
+  if (!name || !line || line.startsWith(name)) return line;
+  return `${name}. ${line}`;
+}
+
 /** The sentence the year view opens on. Same clock the picture uses. */
 export function solarYearLine(id: string, lang: string): string {
   if (id === "me") return mercuryCaption(MERCURY_ORBITS, lang);
