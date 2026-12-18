@@ -2552,6 +2552,10 @@ export function UniverseApp() {
               if (next === "planetarium" && ours) revealHomeSky();
             }}
           />
+          <button type="button" onClick={smash} data-smash="" className="smash-btn pointer-events-auto mt-2">
+            <Bomb />
+            {copy.smash}
+          </button>
         </div>
 
         <div className={cn("hud-stack relative z-10 row-start-4 px-4 pt-2 pb-1 pointer-events-auto sm:px-8", onboard && "hidden")}>
@@ -3069,15 +3073,6 @@ export function UniverseApp() {
             >
               <Aperture />
               {copy.birth}
-            </Button>
-            <Button
-              variant="outline"
-              onClick={smash}
-              data-smash=""
-              className="shrink-0"
-            >
-              <Bomb />
-              {copy.smash}
             </Button>
             {!ours ? (
               <Button
