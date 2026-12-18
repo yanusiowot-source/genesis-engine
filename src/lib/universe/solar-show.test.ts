@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { SOLAR_SHOW, solarShow, solarYearLine } from "./solar-show.ts";
+import { moonAgeDays, moonPhaseLine } from "./moon.ts";
 
 const IDS = ["me", "ve", "ea", "ma", "ju", "sa", "ur", "ne"];
 
@@ -43,6 +44,15 @@ describe("planetarium show", () => {
     assert.match(solarShow("ur", "en"), /Tap again/);
     assert.match(solarShow("lu", "ru"), /384 400/);
     assert.match(solarShow("lu", "en"), /30 Earths/);
-    assert.ok(solarShow("lu", "ru").length < 110);
+    assert.ok(solarShow("lu", "en").length < 110);
+  });
+
+  it("counts the Moon from the mean new moon, not a picture", () => {
+    const epoch = new Date(Date.UTC(2000, 0, 6, 18, 14));
+    assert.ok(moonAgeDays(epoch) < 0.05);
+    const full = new Date(epoch.getTime() + 14.765 * 86400000);
+    assert.match(moonPhaseLine(full, "ru"), /полнолуние/);
+    assert.match(moonPhaseLine(full, "en"), /full/);
+    assert.match(moonPhaseLine(epoch, "ru"), /среднему месяцу/);
   });
 });

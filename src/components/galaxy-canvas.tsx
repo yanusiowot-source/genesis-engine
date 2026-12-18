@@ -109,6 +109,7 @@ import {
 } from "@/lib/universe/venus";
 import { besideToday } from "@/lib/universe/same-day";
 import { lightLabel } from "@/lib/universe/light-time";
+import { moonPhaseLine } from "@/lib/universe/moon";
 import { namedLine, solarShow } from "@/lib/universe/solar-show";
 import { EXO_CLIMATES, exoFact, exoTitle } from "@/lib/universe/exo-climate";
 import { mulberry32 } from "@/lib/universe/rng";
@@ -548,6 +549,7 @@ export function GalaxyCanvas({
     const backHit = { x: 0, y: 0, r: 0, live: false };
     const climateHit = { x: 0, y: 0, r: 0, live: false };
     let solarPick = "";
+    let moonPhaseOn = false;
     let solarTold = "";
     const tellSolar = (line: string) => {
       if (!line || line === solarTold) return;
@@ -785,6 +787,13 @@ export function GalaxyCanvas({
             if (yearBody === "ur") moonPick = moonPick === hit.id ? "" : hit.id;
             return;
           }
+          if (hit.id === "lu" && solarPick === "lu") {
+            moonPhaseOn = !moonPhaseOn;
+            const lang = document.documentElement.lang || "en";
+            const line = moonPhaseOn ? moonPhaseLine(new Date(), lang) : solarShow("lu", lang);
+            tellSolar(namedLine("lu", line, lang));
+            return;
+          }
           if ((hit.id === "ur" || hit.id === "sa" || hit.id === "ea" || hit.id === "ma" || hit.id === "ne" || hit.id === "me" || hit.id === "ve") && solarPick === hit.id) {
             solarView = "year";
             yearBody = hit.id;
@@ -800,6 +809,7 @@ export function GalaxyCanvas({
           }
           solarPick = hit.id;
           solarView = "family";
+          if (hit.id !== "lu") moonPhaseOn = false;
           tellSolar(namedLine(hit.id, solarShow(hit.id, document.documentElement.lang || "en"), document.documentElement.lang || "en"));
           return;
         }

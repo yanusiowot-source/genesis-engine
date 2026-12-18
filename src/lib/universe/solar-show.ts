@@ -56,9 +56,9 @@ export const SOLAR_SHOW: Record<string, Record<ShowTongue, string>> = {
     en: "Triton orbits backwards. Tap again for the lap since 1846.",
   },
   lu: {
-    ru: "До неё 384 400 км. Это около 30 Земель в ряд.",
-    be: "Да яе 384 400 км. Гэта каля 30 Зямель у рад.",
-    en: "It is 384,400 km away. That is about 30 Earths in a row.",
+    ru: "До неё 384 400 км: около 30 Земель в ряд. Ещё раз — фаза сегодня.",
+    be: "Да яе 384 400 км: каля 30 Зямель у рад. Яшчэ раз — фаза сёння.",
+    en: "384,400 km away: about 30 Earths in a row. Tap again for today's phase.",
   },
   su: {
     ru: "Это звезда. Под каждым миром — сколько идёт свет, в среднем.",
