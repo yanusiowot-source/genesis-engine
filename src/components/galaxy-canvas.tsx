@@ -109,7 +109,7 @@ import {
 } from "@/lib/universe/venus";
 import { besideToday } from "@/lib/universe/same-day";
 import { lightLabel } from "@/lib/universe/light-time";
-import { moonPhaseLine } from "@/lib/universe/moon";
+import { moonAgeDays, moonPhaseLine } from "@/lib/universe/moon";
 import { namedLine, solarShow } from "@/lib/universe/solar-show";
 import { EXO_CLIMATES, exoFact, exoTitle } from "@/lib/universe/exo-climate";
 import { mulberry32 } from "@/lib/universe/rng";
@@ -165,6 +165,37 @@ function twinkleOf(phase: number, time: number, still: boolean): number {
   const fast = Math.sin(time * 2.4 + phase);
   const slow = Math.sin(time * 0.7 + phase * 1.7);
   return 0.62 + 0.24 * fast + 0.14 * slow;
+}
+
+/** Northern view: light grows from the right. Mean month, same age as the sentence. */
+function drawMoonFace(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, ageDays: number) {
+  const month = 29.530588853;
+  const age = ((ageDays % month) + month) % month;
+  const angle = (2 * Math.PI * age) / month;
+  const sunX = Math.sin(angle);
+  const sunZ = -Math.cos(angle);
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.clip();
+  ctx.fillStyle = "rgb(36, 40, 48)";
+  ctx.fillRect(x - r - 1, y - r - 1, r * 2 + 2, r * 2 + 2);
+  ctx.fillStyle = "rgb(226, 232, 238)";
+  for (let iy = Math.floor(-r); iy <= r; iy++) {
+    const row = r * r - iy * iy;
+    if (row < 0) continue;
+    const half = Math.sqrt(row);
+    for (let ix = Math.ceil(-half); ix <= half; ix++) {
+      const z = Math.sqrt(Math.max(0, r * r - ix * ix - iy * iy));
+      if (ix * sunX + z * sunZ > 0) ctx.fillRect(x + ix, y + iy, 1, 1);
+    }
+  }
+  ctx.restore();
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.strokeStyle = "rgba(232, 238, 244, 0.85)";
+  ctx.lineWidth = 1;
+  ctx.stroke();
 }
 
 /** Bright knot wanders inside the cloud. The cloud's place on the disk does not move. */
@@ -2242,6 +2273,9 @@ export function GalaxyCanvas({
         solarHits.push({ id: body.id, x, y: py, r: Math.max(16, body.r + 8) });
       }
       drawChip(ru ? (be ? "Клімат" : "Климат") : "Climate", climateHit);
+      if (moonPhaseOn && solarPick === "lu" && y > 56) {
+        drawMoonFace(ctx, w / 2, 34, 13, moonAgeDays());
+      }
       ctx.restore();
     };
 
