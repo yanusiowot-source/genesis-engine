@@ -736,37 +736,13 @@ html[data-show="1"] [data-reading] {
   color: #fff;
 }
 
-.smash-btn {
-  display: flex;
-  width: 100%;
-  min-height: 2.75rem;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  padding: 0.55rem 0.8rem;
-  border: 0;
-  border-radius: 22px;
-  color: #fff;
-  font: inherit;
-  font-size: 0.95rem;
-  font-weight: 650;
-  letter-spacing: -0.01em;
+.sky-actions button[data-smash] {
   background:
-    linear-gradient(180deg, rgba(255, 140, 110, 0.92), rgba(190, 36, 24, 0.88));
+    linear-gradient(180deg, rgba(255, 150, 120, 0.55), rgba(150, 28, 18, 0.62));
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    0 0 0 0.5px rgba(255, 160, 140, 0.4),
-    0 2px 8px rgba(160, 20, 10, 0.35);
-}
-
-.smash-btn svg {
-  width: 1rem;
-  height: 1rem;
-  flex: none;
-}
-
-.smash-btn:active {
-  transform: scale(0.98);
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 0 0 0.5px rgba(255, 160, 140, 0.35),
+    0 2px 8px rgba(120, 16, 8, 0.28);
 }
 
 .liquid-orb {
@@ -1185,6 +1161,11 @@ html[data-boot="done"] .arrive-7 { animation-delay: 300ms; }
   .sky-stage > .hud-stack > .hud-scroll {
     flex: 1 1 auto;
     min-height: 4.25rem;
+  }
+
+  .sky-stage > .hud-stack > [data-hud-band="actions"] {
+    flex: 0 0 auto;
+    order: 8;
   }
 
   .sky-modes button[data-seg] {
@@ -1662,6 +1643,56 @@ html[data-boot="done"] #boot {
   visibility: hidden;
   pointer-events: none;
   transition: opacity 520ms ease, visibility 0s linear 520ms;
+}
+
+/* Short windows: the two sky buttons stay whole. The disk gives up height first. */
+@media (max-width: 40rem) and (max-height: 45rem) {
+  .sky-stage > .sky-field {
+    flex: 1 1 0;
+    min-height: 7.5rem;
+  }
+
+  .sky-stage > .hud-stack > * {
+    flex: 0 1 auto;
+    min-height: 0;
+  }
+
+  .sky-stage > .hud-stack > [data-hud-band="actions"] {
+    flex: 0 0 auto;
+    min-height: 2.75rem;
+  }
+
+  .sky-stage > .hud-stack > .hud-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+  }
+}
+
+@media (min-width: 40.01rem) and (max-height: 52rem) {
+  .sky-stage {
+    grid-template-rows: auto auto minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .sky-stage > .hud-stack {
+    max-height: 100%;
+    min-height: 0;
+  }
+
+  .sky-stage > .hud-stack > * {
+    flex: 0 1 auto;
+    min-height: 0;
+  }
+
+  .sky-stage > .hud-stack > [data-hud-band="actions"] {
+    flex: 0 0 auto;
+  }
+
+  .sky-stage > .hud-stack > .hud-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+  }
 }
 
 .h-dvh {
