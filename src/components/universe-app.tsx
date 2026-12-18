@@ -1,7 +1,6 @@
 import {
   Aperture,
   Atom,
-  Bomb,
   ChevronDown,
   CircleHelp,
   Download,
@@ -178,7 +177,7 @@ import {
   type MusicSource,
   type PlaylistEntry,
 } from "@/lib/universe/audio-gate";
-import { formatGyr, formatHudPct, formatPct } from "@/lib/universe/format";
+import { formatGyr, formatPct } from "@/lib/universe/format";
 import {
   haptic,
   loadHapticPref,
@@ -386,10 +385,6 @@ function Fold({
   );
 }
 
-function corridorReadout(compact: boolean, name: string, p: number) {
-  return compact ? `${name} ${formatHudPct(p)}` : `${name} ${formatPct(p)}`;
-}
-
 interface InstallPromptEvent extends Event {
   prompt: () => Promise<void>;
 }
@@ -505,7 +500,7 @@ export function UniverseApp() {
   const [reportFailed, setReportFailed] = useState(false);
   const [draftNote, setDraftNote] = useState<string | null>(null);
   const draftFor = useRef("");
-  const [mode, setMode] = useState<SkyMode>("galaxy");
+  const [mode, setMode] = useState<SkyMode>("planetarium");
   const [gateLook, setGateLook] = useState<{ stage: string; mass: number; age: number; tau: number; n: number; m: number } | null>(null);
   const gateStep = useRef<((dir: -1 | 1) => void) | null>(null);
   const timeRef = useRef(0.55);
@@ -1252,15 +1247,15 @@ export function UniverseApp() {
     remember(record);
     setError(null);
     setTab("sky");
-    setMode("galaxy");
+    setMode("planetarium");
     setOursNudge(false);
     setSurveyNudge(false);
     setCaughtKind(null);
     setDispatchId("home");
     seatNow(record);
     nudgeSoundscape(record.params);
-    if (mode === "planetarium") revealHomeSky();
-  }, [hushBeats, remember, seatNow, mode, revealHomeSky]);
+    revealHomeSky();
+  }, [hushBeats, remember, seatNow, revealHomeSky]);
 
   const applyPreset = useCallback(
     (params: UniverseParams, seed: number) => {
@@ -2962,7 +2957,7 @@ export function UniverseApp() {
                 setLabPane("life");
               }}
               aria-label={copy.factorsTitle}
-              title={`${copy.windowPlain.carbon}. ${copy.carbon} ${formatPct(ev.lifeProb)}`}
+              title={copy.windowPlain.carbon}
               data-window="carbon"
               data-lesson-keep={lesson === 3 && leadWindow[0] === "carbon" ? "" : undefined}
               className={cn(
@@ -2970,7 +2965,7 @@ export function UniverseApp() {
                 lifeTone,
               )}
             >
-              {lesson === 3 && leadWindow[0] === "carbon" ? copy.windowPlain.carbon : corridorReadout(compact, copy.windowPlain.carbon, ev.lifeProb)}
+              {copy.windowPlain.carbon}
             </button>
             <button
               type="button"
@@ -2988,7 +2983,7 @@ export function UniverseApp() {
                 showOverlay("silicon");
               }}
               aria-label={copy.siliconOpen}
-              title={`${copy.windowPlain.silicon}. ${copy.silicon} ${formatPct(ev.siliconProb)}`}
+              title={copy.windowPlain.silicon}
               data-window="silicon"
               data-lesson-keep={lesson === 3 && leadWindow[0] === "silicon" ? "" : undefined}
               className={cn(
@@ -2996,7 +2991,7 @@ export function UniverseApp() {
                 siliconTone,
               )}
             >
-              {lesson === 3 && leadWindow[0] === "silicon" ? copy.windowPlain.silicon : corridorReadout(compact, copy.windowPlain.silicon, ev.siliconProb)}
+              {copy.windowPlain.silicon}
             </button>
             <button
               type="button"
@@ -3014,7 +3009,7 @@ export function UniverseApp() {
                 showOverlay("eternal");
               }}
               aria-label={copy.eternalOpen}
-              title={`${copy.windowPlain.eternal}. ${copy.eternal} ${formatPct(ev.eternalProb)}`}
+              title={copy.windowPlain.eternal}
               data-window="eternal"
               data-lesson-keep={lesson === 3 && leadWindow[0] === "eternal" ? "" : undefined}
               className={cn(
@@ -3022,7 +3017,7 @@ export function UniverseApp() {
                 eternalTone,
               )}
             >
-              {lesson === 3 && leadWindow[0] === "eternal" ? copy.windowPlain.eternal : corridorReadout(compact, copy.windowPlain.eternal, ev.eternalProb)}
+              {copy.windowPlain.eternal}
             </button>
             <button
               type="button"
@@ -3040,7 +3035,7 @@ export function UniverseApp() {
                 showOverlay("swarm");
               }}
               aria-label={copy.swarmOpen}
-              title={`${copy.windowPlain.swarm}. ${copy.swarm} ${formatPct(ev.swarmProb)}`}
+              title={copy.windowPlain.swarm}
               data-window="swarm"
               data-lesson-keep={lesson === 3 && leadWindow[0] === "swarm" ? "" : undefined}
               className={cn(
@@ -3048,7 +3043,7 @@ export function UniverseApp() {
                 swarmTone,
               )}
             >
-              {lesson === 3 && leadWindow[0] === "swarm" ? copy.windowPlain.swarm : corridorReadout(compact, copy.windowPlain.swarm, ev.swarmProb)}
+              {copy.windowPlain.swarm}
             </button>
             {ours && !compact ? (
               <button
@@ -3069,10 +3064,6 @@ export function UniverseApp() {
             >
               <Aperture />
               {copy.birth}
-            </Button>
-            <Button variant="outline" onClick={smash} data-smash="">
-              <Bomb />
-              {copy.smash}
             </Button>
             {!ours ? (
               <Button
@@ -3172,6 +3163,7 @@ export function UniverseApp() {
                   onCluster={() => applyPreset(CLUSTER_SKY, CLUSTER_SEED)}
                   onDwarf={() => applyPreset(DWARF_SKY, DWARF_SEED)}
                   onDesert={() => applyPreset(DESERT_EPOCH, DESERT_SEED)}
+                  onSmash={smash}
                 />
               </div>
             </div>

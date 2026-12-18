@@ -17,10 +17,12 @@ type Props = {
   onBelt: () => void;
   onCluster: () => void;
   onDwarf: () => void;
+  onDesert: () => void;
+  onSmash: () => void;
   nudge?: boolean;
 };
 
-export function MoreMenu({ copy, onOurs, onSilicon, onDesert, onEternal, onSwarm, onHighway, onBelt, onCluster, onDwarf, nudge }: Props) {
+export function MoreMenu({ copy, onOurs, onSilicon, onDesert, onEternal, onSwarm, onHighway, onBelt, onCluster, onDwarf, onSmash, nudge }: Props) {
   const [open, setOpen] = useState(false);
   const [box, setBox] = useState<{ left: number; width: number; bottom: number; maxH: number } | null>(null);
   const root = useRef<HTMLDivElement>(null);
@@ -130,6 +132,8 @@ export function MoreMenu({ copy, onOurs, onSilicon, onDesert, onEternal, onSwarm
               <MenuItem label={copy.presetHighway} onClick={() => pick(onHighway)} />
               <MenuItem label={copy.presetBelt} onClick={() => pick(onBelt)} />
               <MenuItem label={copy.presetDesert} onClick={() => pick(onDesert)} />
+              <div className="mx-3 my-1 h-px bg-border" role="separator" />
+              <MenuItem label={copy.smash} onClick={() => pick(onSmash)} />
             </div>,
             document.body,
           )
