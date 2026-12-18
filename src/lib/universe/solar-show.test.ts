@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { SOLAR_SHOW, solarShow } from "./solar-show.ts";
+import { SOLAR_SHOW, solarShow, solarYearLine } from "./solar-show.ts";
 
 const IDS = ["me", "ve", "ea", "ma", "ju", "sa", "ur", "ne"];
 
@@ -23,6 +23,18 @@ describe("planetarium show", () => {
     assert.match(solarShow("su", "ru"), /в среднем/);
     assert.doesNotMatch(solarShow("su", "ru"), /Ещё раз|сегодня/);
     assert.ok(solarShow("su", "en").length < 110);
+  });
+
+  it("opens the year with a different sentence", () => {
+    for (const id of ["me", "ve", "ea", "ma", "sa", "ur", "ne"]) {
+      const year = solarYearLine(id, "ru");
+      assert.ok(year.length > 8);
+      assert.notEqual(year, solarShow(id, "ru"));
+    }
+    assert.match(solarYearLine("me", "ru"), /Два года/);
+    assert.match(solarYearLine("ve", "ru"), /117/);
+    assert.match(solarYearLine("ea", "ru"), /севере зима|равноденствие/i);
+    assert.equal(solarYearLine("ju", "ru"), "");
   });
 
   it("does not call Saturn's rings face-on", () => {

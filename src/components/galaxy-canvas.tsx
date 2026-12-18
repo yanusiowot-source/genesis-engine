@@ -110,6 +110,7 @@ import {
 import { besideToday } from "@/lib/universe/same-day";
 import { lightLabel } from "@/lib/universe/light-time";
 import { moonGap } from "@/lib/universe/moon";
+import { solarShow } from "@/lib/universe/solar-show";
 import { EXO_CLIMATES, exoFact, exoTitle } from "@/lib/universe/exo-climate";
 import { mulberry32 } from "@/lib/universe/rng";
 import { QUIET_EGGS, type EggFlags } from "@/lib/universe/eggs";
@@ -548,6 +549,12 @@ export function GalaxyCanvas({
     const backHit = { x: 0, y: 0, r: 0, live: false };
     const climateHit = { x: 0, y: 0, r: 0, live: false };
     let solarPick = "";
+    let solarTold = "";
+    const tellSolar = (line: string) => {
+      if (!line || line === solarTold) return;
+      solarTold = line;
+      onSolarRef.current?.(line);
+    };
     let solarView: "family" | "year" | "climate" = "family";
     let yearBody: "ur" | "sa" | "ea" | "ma" | "ne" | "me" | "ve" = "ur";
     let moonPick = "";
@@ -757,8 +764,10 @@ export function GalaxyCanvas({
       }
       if (modeRef.current === "planetarium") {
         if (backHit.live && Math.hypot(px - backHit.x, py - backHit.y) <= backHit.r) {
+          const backId = yearBody || solarPick;
           solarView = "family";
           moonPick = "";
+          if (backId) tellSolar(solarShow(backId, document.documentElement.lang || "en"));
           return;
         }
         if (climateHit.live && Math.hypot(px - climateHit.x, py - climateHit.y) <= climateHit.r) {
@@ -790,7 +799,7 @@ export function GalaxyCanvas({
           }
           solarPick = hit.id;
           solarView = "family";
-          onSolarRef.current?.(hit.id);
+          tellSolar(solarShow(hit.id, document.documentElement.lang || "en"));
           return;
         }
       }
@@ -1468,6 +1477,7 @@ export function GalaxyCanvas({
 
       const pickedMoon = URANUS_MOONS.find((moon) => moon.id === moonPick);
       const caption = pickedMoon ? `${pickedMoon.name[tongue]}. ${pickedMoon.fact[tongue]}` : uranusCaption(season, lang);
+      tellSolar(caption);
       const captionY = cy + outer + 4;
       const trackY = Math.min(h - 26, captionY + 18);
       const x0 = 36;
@@ -1578,6 +1588,7 @@ export function GalaxyCanvas({
         ctx.fillStyle = "rgba(236, 228, 210, 0.94)";
         ctx.font = "12px ui-sans-serif, system-ui, sans-serif";
         ctx.fillText(saturnCaption(season, lang), w / 2, Math.min(captionY, trackY - 16));
+        tellSolar(saturnCaption(season, lang));
       }
       drawChip(ru ? (be ? "Сям'я" : "Семья") : "Family", backHit);
     };
@@ -1666,6 +1677,7 @@ export function GalaxyCanvas({
         ctx.textAlign = "center";
         const capY = Math.min(captionY, trackY - 16);
         ctx.fillText(earthCaption(season, lang), w / 2, capY);
+        tellSolar(earthCaption(season, lang));
         if (trackY - capY > 40) {
           ctx.fillStyle = "rgba(196, 214, 226, 0.8)";
           ctx.font = "11px ui-sans-serif, system-ui, sans-serif";
@@ -1736,6 +1748,7 @@ export function GalaxyCanvas({
       ctx.fillStyle = "rgba(226, 236, 244, 0.94)";
       ctx.font = "12px ui-sans-serif, system-ui, sans-serif";
       const story = exoFact(climatePick, lang);
+      tellSolar(story);
       const maxW = w - 24;
       const words = story.split(" ");
       const lines: string[] = [];
@@ -1846,6 +1859,7 @@ export function GalaxyCanvas({
         ctx.textAlign = "center";
         const capY = Math.min(captionY, trackY - 16);
         ctx.fillText(marsCaption(marsYear, lang), w / 2, capY);
+        tellSolar(marsCaption(marsYear, lang));
         if (trackY - capY > 40) {
           ctx.fillStyle = "rgba(210, 186, 166, 0.8)";
           ctx.font = "11px ui-sans-serif, system-ui, sans-serif";
@@ -1935,6 +1949,7 @@ export function GalaxyCanvas({
         ctx.textAlign = "center";
         const capY = Math.min(captionY, trackY - 16);
         ctx.fillText(neptuneCaption(neptuneYear, lang), w / 2, capY);
+        tellSolar(neptuneCaption(neptuneYear, lang));
         if (trackY - capY > 40) {
           ctx.fillStyle = "rgba(180, 196, 220, 0.8)";
           ctx.font = "11px ui-sans-serif, system-ui, sans-serif";
@@ -2010,6 +2025,7 @@ export function GalaxyCanvas({
         ctx.textAlign = "center";
         const capY = Math.min(captionY, trackY - 16);
         ctx.fillText(mercuryCaption(mercuryOrbits, lang), w / 2, capY);
+        tellSolar(mercuryCaption(mercuryOrbits, lang));
         if (trackY - capY > 40) {
           ctx.fillStyle = "rgba(196, 186, 170, 0.8)";
           ctx.font = "11px ui-sans-serif, system-ui, sans-serif";
@@ -2085,6 +2101,7 @@ export function GalaxyCanvas({
         ctx.font = "12px ui-sans-serif, system-ui, sans-serif";
         ctx.textAlign = "center";
         ctx.fillText(venusCaption(venusDays, lang), w / 2, Math.min(captionY, trackY - 28));
+        tellSolar(venusCaption(venusDays, lang));
       }
       drawChip(ru ? (be ? "Сям'я" : "Семья") : "Family", backHit);
     };

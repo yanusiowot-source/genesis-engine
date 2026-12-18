@@ -1,7 +1,16 @@
 /**
  * One planetarium line per world. Short enough for two rows on a phone.
  * The second tap on Saturn and Uranus still opens the year.
+ * solarYearLine is that second sentence, the one the year view opens on.
  */
+
+import { earthCaption, earthNow, earthSeason } from "./earth.ts";
+import { marsCaption, marsNow } from "./mars.ts";
+import { MERCURY_ORBITS, mercuryCaption } from "./mercury.ts";
+import { neptuneCaption, neptuneNow } from "./neptune.ts";
+import { saturnCaption, saturnNow, saturnSeason } from "./saturn.ts";
+import { uranusCaption, uranusSeason, URANUS_VOYAGER_YEAR } from "./uranus.ts";
+import { VENUS_SUNRISE_DAYS, venusCaption } from "./venus.ts";
 
 export type ShowTongue = "ru" | "be" | "en";
 
@@ -59,4 +68,16 @@ export function solarShow(id: string, lang: string): string {
   if (lang.startsWith("be")) return line.be;
   if (lang.startsWith("ru")) return line.ru;
   return line.en;
+}
+
+/** The sentence the year view opens on. Same clock the picture uses. */
+export function solarYearLine(id: string, lang: string): string {
+  if (id === "me") return mercuryCaption(MERCURY_ORBITS, lang);
+  if (id === "ve") return venusCaption(VENUS_SUNRISE_DAYS, lang);
+  if (id === "ea") return earthCaption(earthSeason(earthNow()), lang);
+  if (id === "ma") return marsCaption(marsNow(), lang);
+  if (id === "sa") return saturnCaption(saturnSeason(saturnNow()), lang);
+  if (id === "ur") return uranusCaption(uranusSeason(URANUS_VOYAGER_YEAR), lang);
+  if (id === "ne") return neptuneCaption(neptuneNow(), lang);
+  return "";
 }

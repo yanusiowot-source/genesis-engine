@@ -17,7 +17,6 @@ import {
 } from "lucide-react";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, lazy, Suspense, type ReactNode } from "react";
 import { GalaxyCanvas } from "@/components/galaxy-canvas";
-import { solarShow } from "@/lib/universe/solar-show";
 import { ThreeForest } from "@/components/three-forest";
 import { BenchSheet } from "@/components/bench-sheet";
 import { KeepSheet } from "@/components/keep-sheet";
@@ -502,7 +501,7 @@ export function UniverseApp() {
   const [draftNote, setDraftNote] = useState<string | null>(null);
   const draftFor = useRef("");
   const [mode, setMode] = useState<SkyMode>("planetarium");
-  const [solarId, setSolarId] = useState("");
+  const [solarFact, setSolarFact] = useState("");
   const [gateLook, setGateLook] = useState<{ stage: string; mass: number; age: number; tau: number; n: number; m: number } | null>(null);
   const gateStep = useRef<((dir: -1 | 1) => void) | null>(null);
   const timeRef = useRef(0.55);
@@ -2339,7 +2338,7 @@ export function UniverseApp() {
           }}
           encounter={encounter}
           onEncounter={catchEncounter}
-          onSolar={setSolarId}
+          onSolar={setSolarFact}
           impactKey={impactKey}
           impactPower={impactPower}
           onVoyager={() => flashEgg(copy.eggs.voyager)}
@@ -2843,7 +2842,7 @@ export function UniverseApp() {
             </p>
           ) : mode === "planetarium" && ours ? (
             <p className="text-pretty text-sm leading-relaxed" data-mode-line data-solar-line>
-              {solarId ? solarShow(solarId, locale) : copy.obs.solarLine}
+              {solarFact || copy.obs.solarLine}
             </p>
           ) : mode === "planetarium" || mode === "collision" || mode === "three" ? (
             <p className="text-pretty text-sm leading-relaxed" data-mode-line>{copy.obs.modeHint[mode]}</p>
