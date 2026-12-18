@@ -2393,7 +2393,9 @@ export function UniverseApp() {
           aria-hidden
           className="pointer-events-none absolute inset-0 sky-glow"
         />
+        {ours && mode === "planetarium" ? null : (
         <ProofButton copy={copy} mode={mode} epoch={liveEpoch} fragmenting={disk.niche === "fragmenting"} ringHalo={halo.model === "isothermal"} star={gateLook?.stage ?? null} look={gateLook} onStep={(dir) => gateStep.current?.(dir)} variant="thumb" />
+        )}
         </div>
 
         <header className={cn("arrive relative z-10 row-start-1 w-full min-w-0 shrink-0 px-4 pt-[max(0.5rem,env(safe-area-inset-top))] pointer-events-none sm:px-8", onboard && "hidden")}>
@@ -2535,6 +2537,7 @@ export function UniverseApp() {
           <SkyModes
             copy={copy}
             mode={mode}
+            door={ours ? (locale.startsWith("be") ? "Сонечная" : locale.startsWith("ru") ? "Солнечная" : "Solar") : ""}
             collapseLabel={false}
             onAsk={setModeAsk}
             onChange={(next) => {
@@ -2552,6 +2555,7 @@ export function UniverseApp() {
         </div>
 
         <div className={cn("hud-stack relative z-10 row-start-4 px-4 pt-2 pb-1 pointer-events-auto sm:px-8", onboard && "hidden")}>
+          {ours && mode === "planetarium" ? null : (
           <div className="arrive arrive-4 glass shrink-0 rounded-[var(--radius-xl)] px-3 py-1.5" data-hud-band="clock">
           {hydrated ? (
             <CosmicClock
@@ -2584,6 +2588,7 @@ export function UniverseApp() {
             <div className="h-14" />
           )}
           </div>
+          )}
           <div className="arrive arrive-5 shrink-0" data-hud-band="name">
           <div className="flex max-w-full items-center gap-2" data-hud-name>
             <button
@@ -2659,6 +2664,7 @@ export function UniverseApp() {
               >
                 <Star className="size-4" fill={current.starred ? "currentColor" : "none"} />
               </Button>
+              {ours && mode === "planetarium" ? null : (
               <button
                 type="button"
                 data-reading
@@ -2728,6 +2734,7 @@ export function UniverseApp() {
                       ? ["Да канца", "Разарваць", "Вынік"][lesson]
                       : ["To the end", "Tear it", "What remains"][lesson]}
               </button>
+              )}
             </div>
           </div>
           </div>

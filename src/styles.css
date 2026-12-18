@@ -568,17 +568,16 @@ html[data-show="1"] [data-reading] {
 @media (max-width: 40rem) {
   .sky-modes > div {
     display: flex;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     height: auto;
-    overflow-x: auto;
-    scrollbar-width: none;
+    overflow: visible;
   }
 
   .sky-modes > div > button {
     width: auto;
     max-width: none;
-    min-width: 4.75rem;
-    flex: 1 0 auto;
+    min-width: 0;
+    flex: 0 0 auto;
   }
 }
 
@@ -1173,10 +1172,10 @@ html[data-boot="done"] .arrive-7 { animation-delay: 300ms; }
   .sky-modes button[data-seg] {
     width: auto;
     max-width: none;
-    min-width: 4.75rem;
+    min-width: 0;
     height: auto;
     min-height: 2.75rem;
-    flex: 1 0 auto;
+    flex: 0 0 auto;
     overflow: visible;
     padding-inline: 0.55rem;
     font-size: 0.75rem;

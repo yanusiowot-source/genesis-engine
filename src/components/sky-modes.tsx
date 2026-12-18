@@ -9,9 +9,10 @@ type Props = {
   onChange: (mode: SkyMode) => void;
   onAsk?: (mode: SkyMode) => void;
   collapseLabel?: boolean;
+  door?: string;
 };
 
-export function SkyModes({ copy, mode, onChange, onAsk, collapseLabel = false }: Props) {
+export function SkyModes({ copy, mode, onChange, onAsk, collapseLabel = false, door = "" }: Props) {
   return (
     <div className="sky-modes glass glass-clear pointer-events-auto w-full min-w-0 max-w-full rounded-[var(--radius-xl)]">
     <Segmented
@@ -28,8 +29,8 @@ export function SkyModes({ copy, mode, onChange, onAsk, collapseLabel = false }:
         { id: "galaxy", label: copy.obs.modes.galaxy, title: copy.obs.modeHint.galaxy, icon: Orbit },
         {
           id: "planetarium",
-          label: copy.obs.modes.planetarium,
-          title: copy.obs.modeHint.planetarium,
+          label: door || copy.obs.modes.planetarium,
+          title: door ? copy.obs.solarLine : copy.obs.modeHint.planetarium,
           icon: Eye,
         },
         { id: "lensing", label: copy.obs.modes.lensing, title: copy.obs.modeHint.lensing, icon: CircleDot },

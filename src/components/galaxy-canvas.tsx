@@ -160,6 +160,18 @@ function showsCore(size: number, alpha: number): boolean {
   return size > CORE_MIN_PX && alpha > CORE_MIN_ALPHA;
 }
 
+function paintQuietNight(ctx: CanvasRenderingContext2D, w: number, h: number) {
+  const rand = mulberry32(7);
+  for (let i = 0; i < 48; i++) {
+    const x = rand() * w;
+    const y = rand() * h * 0.78;
+    const bright = rand() > 0.92;
+    ctx.fillStyle = bright ? "rgba(236, 240, 246, 0.9)" : `rgba(186, 198, 214, ${0.28 + rand() * 0.4})`;
+    const s = bright ? 1.7 : 1;
+    ctx.fillRect(x, y, s, s);
+  }
+}
+
 function twinkleOf(phase: number, time: number, still: boolean): number {
   if (still) return 1;
   const fast = Math.sin(time * 2.4 + phase);
@@ -738,7 +750,7 @@ export function GalaxyCanvas({
         canvas.setPointerCapture(event.pointerId);
         return;
       }
-      if (modeRef.current === "planetarium") {
+      if (modeRef.current === "planetarium" && !isOurParams(paramsRef.current)) {
         dragging = true;
         dragKind = "look";
         canvas.setPointerCapture(event.pointerId);
@@ -1259,6 +1271,13 @@ export function GalaxyCanvas({
       vis: number,
       time: number,
     ) => {
+      if (isOurParams(paramsRef.current)) {
+        ctx.fillStyle = "#07060f";
+        ctx.fillRect(0, 0, w, h);
+        paintQuietNight(ctx, w, h);
+        drawSolarFamily(time);
+        return;
+      }
       const cam = lookCam(yaw, pitch);
       const fov = PLANETARIUM_FOV;
       const limX = (w / scale) * 0.72;
@@ -3694,12 +3713,12 @@ export function GalaxyCanvas({
         width: "100%",
         height: "100%",
         touchAction: "none",
-        cursor: mode === "planetarium" || mode === "galaxy" ? "grab" : encounter ? "crosshair" : "default",
+        cursor: mode === "galaxy" || (mode === "planetarium" && !isOurParams(params)) ? "grab" : encounter ? "crosshair" : "default",
         pointerEvents: "auto",
         zIndex: 0,
       }}
     />
-      {(mode === "galaxy" || mode === "planetarium") ? (
+      {(mode === "galaxy" || (mode === "planetarium" && !isOurParams(params))) ? (
       <div className="gate-dock pointer-events-none absolute top-2 left-2 z-[6] flex max-w-[calc(100%-1rem)] flex-col items-start gap-1 sm:top-3 sm:left-3">
         <div className="pointer-events-auto flex max-w-full flex-wrap items-center gap-1">
           <button
