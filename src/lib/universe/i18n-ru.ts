@@ -5,6 +5,8 @@ export const ru: Copy = {
   kicker: "Лаборатория неба",
   appName: "Genesis Engine",
   birth: "Родить вселенную",
+  smash: "Херануть вселенную",
+  smashNote: "Тёмная энергия рвёт это небо. Гореть больше нечему.",
   reading: "Дальше",
   readingClose: "Только небо",
   lessons: [

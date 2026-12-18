@@ -9,6 +9,7 @@ import {
   CLUSTER_SKY,
   DWARF_SKY,
   OUR_UNIVERSE,
+  RIP_SKY,
   isClusterSky,
   isDwarfSky,
   knownPlate,
@@ -45,6 +46,12 @@ describe("evaluate", () => {
     assert.ok(Math.abs(ev.darkMatterFraction - 0.85) < 0.05);
     assert.ok(ev.timeToStarsGyr > 0.15 && ev.timeToStarsGyr < 0.5);
     assert.ok(ev.recollapseRisk < 0.05);
+  });
+
+  it("tears the sky apart at the rip edge, with no life left", () => {
+    const ev = evaluate(RIP_SKY);
+    assert.equal(ev.fate, "rip");
+    assert.ok(ev.lifeProb < 0.05);
   });
 
   it("pins a cluster elliptical and a dwarf irregular as known plates", () => {

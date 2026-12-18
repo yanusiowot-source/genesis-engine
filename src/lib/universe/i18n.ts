@@ -53,6 +53,8 @@ export type Copy = {
   kicker: string;
   appName: string;
   birth: string;
+  smash: string;
+  smashNote: string;
   reading: string;
   readingClose: string;
   lessons: [string, string, string];
@@ -882,6 +884,8 @@ const en: Copy = {
   kicker: "Cosmological laboratory",
   appName: "Genesis Engine",
   birth: "Birth a universe",
+  smash: "End the universe",
+  smashNote: "Dark energy tears this sky apart. Nothing is left to burn.",
   reading: "Further",
   readingClose: "Just the sky",
   lessons: [

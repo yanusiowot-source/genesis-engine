@@ -26,6 +26,16 @@ export const OUR_UNIVERSE: UniverseParams = {
   quantumNoise: 0.1,
 };
 
+/** Slider edge where expansion and dark energy tear the sky. Fate is rip, not a bomb. */
+export const RIP_SKY: UniverseParams = {
+  gravity: 0.7,
+  expansion: 1.9,
+  darkEnergy: 1,
+  matter: 0.12,
+  complexity: 0.15,
+  quantumNoise: 0.4,
+};
+
 export const PARAM_META: ParamMeta[] = [
   {
     key: "gravity",

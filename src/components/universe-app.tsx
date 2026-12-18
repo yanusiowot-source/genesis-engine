@@ -1,6 +1,7 @@
 import {
   Aperture,
   Atom,
+  Bomb,
   ChevronDown,
   CircleHelp,
   Download,
@@ -232,6 +233,7 @@ import {
   DWARF_SEED,
   OUR_SEED,
   OUR_UNIVERSE,
+  RIP_SKY,
   SILICON_CORRIDOR,
   SILICON_SEED,
   SWARM_CORRIDOR,
@@ -1200,6 +1202,43 @@ export function UniverseApp() {
     nudgeSoundscape(record.params);
     witnessBirth(record);
   }, [hushBeats, remember, witnessBirth]);
+
+  const smash = useCallback(() => {
+    cancelAnimationFrame(lessonFrame.current);
+    lessonHome.current = null;
+    setGliding(false);
+    setLesson(0);
+    haptic(20);
+    hushBeats();
+    const record = makeRecord(RIP_SKY, randomSeed());
+    setCurrent(record);
+    remember(record);
+    setError(null);
+    setTab("sky");
+    setMode("galaxy");
+    setOursNudge(false);
+    setSurveyNudge(false);
+    setCaughtKind(null);
+    setEncounter(null);
+    setScanning(false);
+    setDispatchId("end");
+    setImpactFate("rip");
+    setImpactKey((k) => k + 1);
+    setImpactPower(1);
+    setEvolveUntil(1);
+    setEvolving(false);
+    setCosmicTime(1);
+    setBirthFlash(true);
+    window.clearTimeout(birthFlashTimer.current);
+    birthFlashTimer.current = window.setTimeout(() => setBirthFlash(false), 900);
+    try {
+      pingImpact("end");
+    } catch {
+      /* a missed chord is not a missed end */
+    }
+    flashEgg(copy.smashNote, 4200);
+    nudgeSoundscape(record.params);
+  }, [copy.smashNote, flashEgg, hushBeats, remember, setCosmicTime]);
 
   const resetOurs = useCallback(() => {
     cancelAnimationFrame(lessonFrame.current);
@@ -3030,6 +3069,15 @@ export function UniverseApp() {
             >
               <Aperture />
               {copy.birth}
+            </Button>
+            <Button
+              variant="outline"
+              onClick={smash}
+              data-smash=""
+              className="shrink-0"
+            >
+              <Bomb />
+              {copy.smash}
             </Button>
             {!ours ? (
               <Button
