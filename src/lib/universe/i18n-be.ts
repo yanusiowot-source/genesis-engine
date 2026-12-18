@@ -133,6 +133,13 @@ export function makeBe(ru: Copy): Copy {
 		birth: "Нарадзіць сусвет",
 		smash: "Дэзінтэграваць",
 		smashNote: "Цёмная энергія рве гэтае неба. Гарэць больш няма чаму.",
+		windowNote: "Не лік жыццяў",
+		windowPlain: {
+			carbon: "Вада",
+			silicon: "Спякота",
+			eternal: "Пасля зорак",
+			swarm: "Машыны",
+		},
 		reading: "Далей",
 		readingClose: "Толькі неба",
 		lessons: [

@@ -7,6 +7,13 @@ export const ru: Copy = {
   birth: "Родить вселенную",
   smash: "Дезинтегрировать",
   smashNote: "Тёмная энергия рвёт это небо. Гореть больше нечему.",
+  windowNote: "Не число жизней",
+  windowPlain: {
+    carbon: "Вода",
+    silicon: "Жара",
+    eternal: "После звёзд",
+    swarm: "Машины",
+  },
   reading: "Дальше",
   readingClose: "Только небо",
   lessons: [

@@ -2921,9 +2921,9 @@ export function UniverseApp() {
           </div>
           </div>
           </div>
-          <div className="hud-chips" data-hud-band="corridors" aria-live="polite" aria-label={copy.foldCorridors}>
+          <div className="hud-chips" data-hud-band="corridors" aria-live="polite" aria-label={copy.windowNote}>
             <span className="basis-full font-mono text-[0.6875rem] tracking-[0.12em] text-fg-subtle">
-              {copy.foldCorridors}
+              {copy.windowNote}
             </span>
             <button
               type="button"
@@ -2962,7 +2962,7 @@ export function UniverseApp() {
                 setLabPane("life");
               }}
               aria-label={copy.factorsTitle}
-              title={`${copy.carbon} ${formatPct(ev.lifeProb)}`}
+              title={`${copy.windowPlain.carbon}. ${copy.carbon} ${formatPct(ev.lifeProb)}`}
               data-window="carbon"
               data-lesson-keep={lesson === 3 && leadWindow[0] === "carbon" ? "" : undefined}
               className={cn(
@@ -2970,7 +2970,7 @@ export function UniverseApp() {
                 lifeTone,
               )}
             >
-              {lesson === 3 && leadWindow[0] === "carbon" ? copy.carbon : corridorReadout(compact, copy.carbon, ev.lifeProb)}
+              {lesson === 3 && leadWindow[0] === "carbon" ? copy.windowPlain.carbon : corridorReadout(compact, copy.windowPlain.carbon, ev.lifeProb)}
             </button>
             <button
               type="button"
@@ -2988,7 +2988,7 @@ export function UniverseApp() {
                 showOverlay("silicon");
               }}
               aria-label={copy.siliconOpen}
-              title={`${copy.silicon} ${formatPct(ev.siliconProb)}`}
+              title={`${copy.windowPlain.silicon}. ${copy.silicon} ${formatPct(ev.siliconProb)}`}
               data-window="silicon"
               data-lesson-keep={lesson === 3 && leadWindow[0] === "silicon" ? "" : undefined}
               className={cn(
@@ -2996,7 +2996,7 @@ export function UniverseApp() {
                 siliconTone,
               )}
             >
-              {lesson === 3 && leadWindow[0] === "silicon" ? copy.silicon : corridorReadout(compact, copy.silicon, ev.siliconProb)}
+              {lesson === 3 && leadWindow[0] === "silicon" ? copy.windowPlain.silicon : corridorReadout(compact, copy.windowPlain.silicon, ev.siliconProb)}
             </button>
             <button
               type="button"
@@ -3014,7 +3014,7 @@ export function UniverseApp() {
                 showOverlay("eternal");
               }}
               aria-label={copy.eternalOpen}
-              title={`${copy.eternal} ${formatPct(ev.eternalProb)}`}
+              title={`${copy.windowPlain.eternal}. ${copy.eternal} ${formatPct(ev.eternalProb)}`}
               data-window="eternal"
               data-lesson-keep={lesson === 3 && leadWindow[0] === "eternal" ? "" : undefined}
               className={cn(
@@ -3022,7 +3022,7 @@ export function UniverseApp() {
                 eternalTone,
               )}
             >
-              {lesson === 3 && leadWindow[0] === "eternal" ? copy.eternal : corridorReadout(compact, copy.eternal, ev.eternalProb)}
+              {lesson === 3 && leadWindow[0] === "eternal" ? copy.windowPlain.eternal : corridorReadout(compact, copy.windowPlain.eternal, ev.eternalProb)}
             </button>
             <button
               type="button"
@@ -3040,7 +3040,7 @@ export function UniverseApp() {
                 showOverlay("swarm");
               }}
               aria-label={copy.swarmOpen}
-              title={`${copy.swarm} ${formatPct(ev.swarmProb)}`}
+              title={`${copy.windowPlain.swarm}. ${copy.swarm} ${formatPct(ev.swarmProb)}`}
               data-window="swarm"
               data-lesson-keep={lesson === 3 && leadWindow[0] === "swarm" ? "" : undefined}
               className={cn(
@@ -3048,7 +3048,7 @@ export function UniverseApp() {
                 swarmTone,
               )}
             >
-              {lesson === 3 && leadWindow[0] === "swarm" ? copy.swarm : corridorReadout(compact, copy.swarm, ev.swarmProb)}
+              {lesson === 3 && leadWindow[0] === "swarm" ? copy.windowPlain.swarm : corridorReadout(compact, copy.windowPlain.swarm, ev.swarmProb)}
             </button>
             {ours && !compact ? (
               <button

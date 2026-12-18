@@ -55,6 +55,13 @@ export type Copy = {
   birth: string;
   smash: string;
   smashNote: string;
+  windowNote: string;
+  windowPlain: {
+    carbon: string;
+    silicon: string;
+    eternal: string;
+    swarm: string;
+  };
   reading: string;
   readingClose: string;
   lessons: [string, string, string];
@@ -886,6 +893,13 @@ const en: Copy = {
   birth: "Birth a universe",
   smash: "Exterminate",
   smashNote: "Dark energy tears this sky apart. Nothing is left to burn.",
+  windowNote: "Not a count of lives",
+  windowPlain: {
+    carbon: "Water",
+    silicon: "Heat",
+    eternal: "After stars",
+    swarm: "Machines",
+  },
   reading: "Further",
   readingClose: "Just the sky",
   lessons: [
