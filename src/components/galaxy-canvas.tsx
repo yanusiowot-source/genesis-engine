@@ -109,7 +109,6 @@ import {
 } from "@/lib/universe/venus";
 import { besideToday } from "@/lib/universe/same-day";
 import { lightLabel } from "@/lib/universe/light-time";
-import { moonGap } from "@/lib/universe/moon";
 import { namedLine, solarShow } from "@/lib/universe/solar-show";
 import { EXO_CLIMATES, exoFact, exoTitle } from "@/lib/universe/exo-climate";
 import { mulberry32 } from "@/lib/universe/rng";
@@ -774,7 +773,9 @@ export function GalaxyCanvas({
           solarView = "climate";
           return;
         }
-        const hit = solarHits.find((body) => Math.hypot(px - body.x, py - body.y) <= body.r);
+        const hit =
+          solarHits.find((body) => body.id === "lu" && Math.hypot(px - body.x, py - body.y) <= body.r) ??
+          solarHits.find((body) => body.id !== "lu" && Math.hypot(px - body.x, py - body.y) <= body.r);
         if (hit) {
           if (solarView === "climate") {
             climatePick = hit.id;
@@ -1516,7 +1517,7 @@ export function GalaxyCanvas({
         ctx.font = "12px ui-sans-serif, system-ui, sans-serif";
         ctx.fillText(caption, w / 2, captionY);
       }
-      drawChip(ru ? (be ? "Сям'я" : "Семья") : "Family", backHit);
+      drawChip(ru ? "Назад" : "Back", backHit);
     };
 
     const drawSaturnYear = () => {
@@ -1590,7 +1591,7 @@ export function GalaxyCanvas({
         ctx.fillText(saturnCaption(season, lang), w / 2, Math.min(captionY, trackY - 16));
         tellSolar(namedLine("sa", saturnCaption(season, lang), lang));
       }
-      drawChip(ru ? (be ? "Сям'я" : "Семья") : "Family", backHit);
+      drawChip(ru ? "Назад" : "Back", backHit);
     };
 
     const drawEarthYear = () => {
@@ -1684,7 +1685,7 @@ export function GalaxyCanvas({
           ctx.fillText(besideToday("ea", lang), w / 2, capY + 16);
         }
       }
-      drawChip(ru ? (be ? "Сям'я" : "Семья") : "Family", backHit);
+      drawChip(ru ? "Назад" : "Back", backHit);
     };
 
     const drawExoClimate = () => {
@@ -1774,7 +1775,7 @@ export function GalaxyCanvas({
       ctx.fillStyle = "rgba(214, 226, 232, 0.8)";
       ctx.textBaseline = "middle";
       ctx.fillText(exoTitle(lang), w / 2, Math.max(48, y - 22));
-      drawChip(ru ? (be ? "Сям'я" : "Семья") : "Family", backHit);
+      drawChip(ru ? "Назад" : "Back", backHit);
       ctx.restore();
     };
 
@@ -1868,7 +1869,7 @@ export function GalaxyCanvas({
           ctx.fillText(besideToday("ma", lang), w / 2, capY + 16);
         }
       }
-      drawChip(ru ? (be ? "Сям'я" : "Семья") : "Family", backHit);
+      drawChip(ru ? "Назад" : "Back", backHit);
     };
 
     const drawNeptuneYear = () => {
@@ -1958,7 +1959,7 @@ export function GalaxyCanvas({
           ctx.fillText(neptuneAside(lang), w / 2, capY + 16);
         }
       }
-      drawChip(ru ? (be ? "Сям'я" : "Семья") : "Family", backHit);
+      drawChip(ru ? "Назад" : "Back", backHit);
     };
 
     const drawMercuryYear = () => {
@@ -2034,7 +2035,7 @@ export function GalaxyCanvas({
           ctx.fillText(mercuryAside(lang), w / 2, capY + 16);
         }
       }
-      drawChip(ru ? (be ? "Сям'я" : "Семья") : "Family", backHit);
+      drawChip(ru ? "Назад" : "Back", backHit);
     };
 
     const drawVenusYear = () => {
@@ -2105,7 +2106,7 @@ export function GalaxyCanvas({
         ctx.fillText(venusCaption(venusDays, lang), w / 2, Math.min(captionY, trackY - 28));
         tellSolar(namedLine("ve", venusCaption(venusDays, lang), lang));
       }
-      drawChip(ru ? (be ? "Сям'я" : "Семья") : "Family", backHit);
+      drawChip(ru ? "Назад" : "Back", backHit);
     };
 
     const drawSolarFamily = (time: number) => {
@@ -2202,14 +2203,13 @@ export function GalaxyCanvas({
           }
         }
         if (body.id === "ea") {
+          const mx = x + 14;
+          const my = py - 10;
           ctx.fillStyle = "rgb(236, 242, 248)";
           ctx.beginPath();
-          ctx.arc(x + body.r + 3.2, py - 1.5, 1.15, 0, Math.PI * 2);
+          ctx.arc(mx, my, 2.2, 0, Math.PI * 2);
           ctx.fill();
-          if (picked && py - body.r - 12 > 36) {
-            ctx.fillStyle = "rgba(226, 236, 244, 0.9)";
-            ctx.fillText(moonGap(lang), x + body.r + 3.2, py - body.r - 8);
-          }
+          solarHits.push({ id: "lu", x: mx, y: my, r: 12 });
         }
         if (body.id === "sa" || body.id === "ur") {
           ctx.save();

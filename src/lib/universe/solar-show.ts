@@ -55,6 +55,11 @@ export const SOLAR_SHOW: Record<string, Record<ShowTongue, string>> = {
     be: "Трытон ідзе назад. Яшчэ раз — круг з 1846.",
     en: "Triton orbits backwards. Tap again for the lap since 1846.",
   },
+  lu: {
+    ru: "До неё 384 400 км. Это около 30 Земель в ряд.",
+    be: "Да яе 384 400 км. Гэта каля 30 Зямель у рад.",
+    en: "It is 384,400 km away. That is about 30 Earths in a row.",
+  },
   su: {
     ru: "Это звезда. Под каждым миром — сколько идёт свет, в среднем.",
     be: "Гэта зорка. Пад кожным светам — колькі ідзе святло, у сярэднім.",
@@ -80,6 +85,7 @@ const WORLD_NAME: Record<string, Record<ShowTongue, string>> = {
   sa: { ru: "Сатурн", be: "Сатурн", en: "Saturn" },
   ur: { ru: "Уран", be: "Уран", en: "Uranus" },
   ne: { ru: "Нептун", be: "Нептун", en: "Neptune" },
+  lu: { ru: "Луна", be: "Месяц", en: "Moon" },
 };
 
 export function worldName(id: string, lang: string): string {

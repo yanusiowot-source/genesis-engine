@@ -41,5 +41,8 @@ describe("planetarium show", () => {
     assert.doesNotMatch(solarShow("sa", "ru"), /плашмя/);
     assert.match(solarShow("sa", "ru"), /тоньше километра/);
     assert.match(solarShow("ur", "en"), /Tap again/);
+    assert.match(solarShow("lu", "ru"), /384 400/);
+    assert.match(solarShow("lu", "en"), /30 Earths/);
+    assert.ok(solarShow("lu", "ru").length < 110);
   });
 });
