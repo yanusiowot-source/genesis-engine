@@ -884,7 +884,7 @@ const en: Copy = {
   kicker: "Cosmological laboratory",
   appName: "Genesis Engine",
   birth: "Birth a universe",
-  smash: "End the universe",
+  smash: "Exterminate",
   smashNote: "Dark energy tears this sky apart. Nothing is left to burn.",
   reading: "Further",
   readingClose: "Just the sky",

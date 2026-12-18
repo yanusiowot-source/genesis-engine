@@ -131,7 +131,7 @@ export function makeBe(ru: Copy): Copy {
 			},
 		},
 		birth: "Нарадзіць сусвет",
-		smash: "Знесці сусвет",
+		smash: "Дэзінтэграваць",
 		smashNote: "Цёмная энергія рве гэтае неба. Гарэць больш няма чаму.",
 		reading: "Далей",
 		readingClose: "Толькі неба",

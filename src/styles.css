@@ -743,6 +743,8 @@ html[data-show="1"] [data-reading] {
     inset 0 1px 0 rgba(255, 255, 255, 0.4),
     0 0 0 0.5px rgba(255, 160, 140, 0.35),
     0 2px 8px rgba(120, 16, 8, 0.28);
+  font-size: 0.75rem;
+  padding-inline: 0.45rem;
 }
 
 .liquid-orb {
