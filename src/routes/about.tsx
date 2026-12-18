@@ -7,7 +7,7 @@ import { APP_VERSION, productOffers, PUBLIC_LAB_URL } from "@/lib/universe/studi
 
 const TITLE = "Genesis Engine — the lab is free";
 const DESCRIPTION =
-  "A cosmological laboratory. Sculpt ΛCDM, watch a galaxy, hunt four thin corridors where a mind might live. The lab is free. A Windows or Linux copy is any whole dollar from $1.";
+  "It opens on the Solar System, not to scale. Tap a world for one true line. Galaxy, lens, collision, and three bodies are the other skies. The lab is free.";
 
 export const Route = createFileRoute("/about")({
   component: AboutPage,
@@ -40,7 +40,7 @@ function AboutPage() {
         <p className="mt-3 text-pretty text-base leading-relaxed text-fg">{copy.studioHonesty}</p>
         <img
           src="/og.jpg"
-          alt="A spiral galaxy in Genesis Engine, lit from the disk."
+          alt="The Solar System in Genesis Engine, not to scale, on a dark sky."
           width={1200}
           height={630}
           className="mt-7 w-full rounded-[var(--radius-md)] shadow-[var(--shadow-border)]"

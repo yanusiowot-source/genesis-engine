@@ -1,32 +1,15 @@
 # Genesis Engine
 
-A cosmological laboratory. The lab is free. A packed copy is one dollar if you want it sent. The code is not locked.
+A free sky. It opens on the Solar System, not to scale. Tap a world and the line under the sky says one true thing about it. Tap again for that world's year. The Moon's second tap is today's phase by the mean month, not an almanac.
 
-Six constants. A galaxy. Four corridors where a mind might live: carbon–water, speculative silicon, Dyson’s remnant computation, or a von Neumann tide. Life scores are envelopes, not a census. The canvas is a planetarium, not a Boltzmann solver.
+Galaxy, lens, collision, and three bodies are the other modes. The cosmic clock and the life words live on Galaxy, not on the solar row. No ads. No accounts. No subscription. The journal stays on the device.
 
-The lab stays free: sculpt, survey, export FITS and VOTable, run MCMC. No ads. No accounts. No subscription. Your journal and music stay on this device.
+The public lab is the build. The source is MIT.
 
-A paid desktop copy for Windows and Linux is packed — not a lock on the sky, a way to take the instrument with you and work offline. One-time, any whole dollar from $1, settled as that many USDT (BEP20) or the same value in Bitcoin. An App Store price, if the build is listed, is a dollar tier from $1 and is not the web desk.
+Public lab: https://yanusiowot-source.github.io/genesis-lab/
+Lab repository (build only): https://github.com/yanusiowot-source/genesis-lab
+Source: https://github.com/yanusiowot-source/genesis-engine
 
-Three steps: send, paste the tx to make a plate, write on X with the plate and which window (Windows or Linux). The author writes back with the zip. Not a store. Not instant. Classrooms and planetariums write for a room license. macOS later: https://x.com/yanusio
+A packed Windows or Linux copy is still a separate errand, from $1, not a lock on the code and not the front door. Notes: https://x.com/yanusio
 
-Public lab (Pages, build): https://yanusiowot-source.github.io/genesis-lab/
-Lab repository (build only, no source in that tree): https://github.com/yanusiowot-source/genesis-lab
-Source (MIT): https://github.com/yanusiowot-source/genesis-engine
-
-Storefront: https://yanusiowot-source.github.io/genesis-lab/about/
-Checkout inside the lab: https://yanusiowot-source.github.io/genesis-lab/#keep
-
-Twenty authored interfaces. A catalog of about 7,000 living language names; chrome falls back to English when a pack is not written. The chronicle tries the language you picked.
-
-Web app, installable PWA, portable Windows and Linux. Same codebase can wrap for Android and iOS.
-
-© 2026 Ян Ярошевич. MIT. The lab is free to run. The source may be read, changed, and shared. A packed Windows or Linux zip is still a convenience the author sends after payment; it is not a lock on the code. Version 2.44.
-
-Notes from the author: https://x.com/yanusio
-
----
-
-Sky music starts on the first tap. Volume lives in Settings. The speaker in the header pulses until the pad is live — nothing sits on the cosmic clock.
-
-Desktop builds (`desktop:pack:win` / `desktop:pack:linux`) are the copies you can sell.
+© 2026 Ян Ярошевич. MIT. Version 2.44. The first sky is the Solar System.

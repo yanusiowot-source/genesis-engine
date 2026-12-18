@@ -1422,7 +1422,7 @@ const en: Copy = {
   clearLog: "Clear log",
   clearLogConfirm: "Tap again to clear",
   aboutTitle: "About",
-  aboutBody: "A cosmological laboratory on this machine. Sculpt the constants, watch a galaxy, hunt four thin corridors where a mind might live.",
+  aboutBody: "It opens on the Solar System, not to scale. A tap writes one true thing about that world. Galaxy, lens, collision, and three bodies are the other skies. This is not a telescope photograph.",
   studioHonesty:
     "The lab is free. A packed copy is one dollar if you want it sent. The code is not locked. Corridors are envelopes, not a census.",
   studioFreeTitle: "The lab stays free",

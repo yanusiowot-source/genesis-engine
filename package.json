@@ -3,7 +3,7 @@
   "private": true,
   "version": "2.44.0",
   "license": "MIT",
-  "description": "Cosmological laboratory: sculpt ΛCDM, hunt four corridors of mind, watch a galaxy.",
+  "description": "Opens on the Solar System, not to scale. One true line per world. Galaxy, lens, collision, and three bodies are the other skies.",
   "author": "Ян Ярошевич",
   "engines": {
     "node": ">=22"
