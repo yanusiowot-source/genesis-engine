@@ -110,7 +110,6 @@ import {
 import { besideToday } from "@/lib/universe/same-day";
 import { lightLabel } from "@/lib/universe/light-time";
 import { moonGap } from "@/lib/universe/moon";
-import { solarShow } from "@/lib/universe/solar-show";
 import { EXO_CLIMATES, exoFact, exoTitle } from "@/lib/universe/exo-climate";
 import { mulberry32 } from "@/lib/universe/rng";
 import { QUIET_EGGS, type EggFlags } from "@/lib/universe/eggs";
@@ -305,6 +304,7 @@ type Props = {
   eggs?: EggFlags;
   encounter?: SkyEncounter | null;
   onEncounter?: (kind: EncounterKind) => void;
+  onSolar?: (id: string) => void;
   impactKey?: number;
   impactPower?: number;
   onVoyager?: () => void;
@@ -355,6 +355,7 @@ export function GalaxyCanvas({
   eggs,
   encounter,
   onEncounter,
+  onSolar,
   impactKey = 0,
   impactPower = 0,
   onVoyager,
@@ -443,6 +444,7 @@ export function GalaxyCanvas({
   const eggsRef = useRef<EggFlags>(eggs ?? QUIET_EGGS);
   const encounterRef = useRef<SkyEncounter | null>(encounter ?? null);
   const onEncounterRef = useRef(onEncounter);
+  const onSolarRef = useRef(onSolar);
   const impactKeyRef = useRef(impactKey);
   const impactPowerRef = useRef(impactPower);
   const voyagerRef = useRef(onVoyager);
@@ -467,6 +469,7 @@ export function GalaxyCanvas({
   eggsRef.current = eggs ?? QUIET_EGGS;
   encounterRef.current = encounter ?? null;
   onEncounterRef.current = onEncounter;
+  onSolarRef.current = onSolar;
   impactKeyRef.current = impactKey;
   impactPowerRef.current = impactPower;
   voyagerRef.current = onVoyager;
@@ -544,7 +547,7 @@ export function GalaxyCanvas({
     const yearHit = { x: 0, y: 0, w: 0, h: 0, live: false };
     const backHit = { x: 0, y: 0, r: 0, live: false };
     const climateHit = { x: 0, y: 0, r: 0, live: false };
-    let solarPick = "ur";
+    let solarPick = "";
     let solarView: "family" | "year" | "climate" = "family";
     let yearBody: "ur" | "sa" | "ea" | "ma" | "ne" | "me" | "ve" = "ur";
     let moonPick = "";
@@ -787,6 +790,7 @@ export function GalaxyCanvas({
           }
           solarPick = hit.id;
           solarView = "family";
+          onSolarRef.current?.(hit.id);
           return;
         }
       }
@@ -2207,33 +2211,6 @@ export function GalaxyCanvas({
           ctx.fillText(body.name, x, py + body.r + 4);
         }
         solarHits.push({ id: body.id, x, y: py, r: Math.max(16, body.r + 8) });
-      }
-      const pickedBody = family.find((body) => body.id === solarPick);
-      const storyId = pickedBody?.id ?? (solarPick === "su" ? "su" : "");
-      if (storyId && h > 160) {
-        ctx.fillStyle = "rgba(226, 236, 244, 0.94)";
-        ctx.font = "12px ui-sans-serif, system-ui, sans-serif";
-        ctx.textAlign = "center";
-        const story = solarShow(storyId, lang);
-        const maxW = w - 24;
-        const words = story.split(" ");
-        const lines: string[] = [];
-        let line = "";
-        for (const word of words) {
-          const next = line ? `${line} ${word}` : word;
-          if (ctx.measureText(next).width > maxW && line) {
-            lines.push(line);
-            line = word;
-          } else line = next;
-        }
-        if (line) lines.push(line);
-        const shown = lines.slice(0, 2);
-        let fy = Math.min(h - 14 - (shown.length - 1) * 15, y + 28);
-        for (const row of shown) {
-          if (fy > h - 10) break;
-          ctx.fillText(row, w / 2, fy);
-          fy += 15;
-        }
       }
       drawChip(ru ? (be ? "Клімат" : "Климат") : "Climate", climateHit);
       ctx.restore();
