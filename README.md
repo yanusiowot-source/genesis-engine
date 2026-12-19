@@ -1,6 +1,6 @@
 # Genesis Engine
 
-A free sky. It opens on the Solar System, not to scale. Tap a world and the line under the sky says one true thing about it. Tap again for that world's year. The Moon's second tap is today's phase by the mean month, not an almanac.
+A free sky. It opens on the Solar System, not to scale. A spark circles each world once per its year, sped up by the same factor for all of them. Tap a world and the line under the sky says one true thing about it. Tap again for that world's year. The Moon's second tap is today's phase by the mean month, not an almanac.
 
 Galaxy, lens, collision, and three bodies are the other modes. The cosmic clock and the life words live on Galaxy, not on the solar row. No ads. No accounts. No subscription. The journal stays on the device.
 

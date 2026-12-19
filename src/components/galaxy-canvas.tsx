@@ -2230,9 +2230,8 @@ export function GalaxyCanvas({
       const label = w >= 560;
       for (let i = 0; i < family.length; i++) {
         const body = family[i];
-        const bob = reducedRef.current ? 0 : Math.sin(time / body.year) * 2.2;
         const x = x0 + gap * i;
-        const py = y + bob;
+        const py = y;
         const picked = solarPick === body.id;
         if (body.id === "ur") {
           ctx.fillStyle = "rgba(118, 214, 206, 0.28)";
@@ -2282,6 +2281,19 @@ export function GalaxyCanvas({
           ctx.stroke();
           ctx.restore();
         }
+        const yearR = body.id === "sa" || body.id === "ur" ? body.r * 2.15 + 3 : body.r + 4;
+        const yearAng = reducedRef.current ? -Math.PI / 2 : -Math.PI / 2 + (time / (body.year * 12)) * Math.PI * 2;
+        if (picked) {
+          ctx.beginPath();
+          ctx.arc(x, py, yearR, 0, Math.PI * 2);
+          ctx.strokeStyle = "rgba(232, 238, 246, 0.4)";
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+        ctx.fillStyle = picked ? "rgb(255, 246, 220)" : "rgba(236, 242, 248, 0.92)";
+        ctx.beginPath();
+        ctx.arc(x + Math.cos(yearAng) * yearR, py + Math.sin(yearAng) * yearR, picked ? 2.2 : 1.45, 0, Math.PI * 2);
+        ctx.fill();
         if (sunPicked) {
           ctx.fillStyle = "rgba(255, 220, 150, 0.92)";
           ctx.fillText(lightLabel(body.id, lang), x, py + body.r + 4);
